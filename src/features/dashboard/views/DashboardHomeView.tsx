@@ -82,9 +82,7 @@ export function DashboardHomeView() {
               </span>
             </h1>
           )}
-          <p className="form-description">
-            Aquí tienes el resumen de tu gestión hoy.
-          </p>
+          <p className="form-description">¿Qué quieres hacer hoy?</p>
         </div>
         {/* Main Modules */}
         <div className="flex flex-col gap-1.5">
@@ -96,7 +94,7 @@ export function DashboardHomeView() {
               <div className="bg-[#005496] rounded-sm"></div>
             </div>
             <h2 className="font-inter font-bold text-[#005282]">
-              Módulos Principales
+              Módulos principales
             </h2>
           </div>
 
@@ -146,7 +144,7 @@ export function DashboardHomeView() {
                     <Store className="w-4 h-4 text-[#00C853]" />
                   </div>
                   <CardTitle className="dashboard-card-title text-[#005282]">
-                    Registro de Proveedores
+                    Registro de proveedores
                   </CardTitle>
                 </div>
                 <CardDescription className="form-label-ejemplo">
@@ -184,9 +182,9 @@ export function DashboardHomeView() {
                   </CardTitle>
                 </div>
                 <CardDescription className="form-label-ejemplo">
-                  Válida al instante el cumplimiento documental de expedientes
+                  Valida al instante el cumplimiento documental de expedientes
                   de bienes bajo la modalidad de concurso abierto, acto único y
-                  apertura única .
+                  apertura única.
                 </CardDescription>
               </CardHeader>
               <CardContent className="p-0 mt-1.5 pt-1.5 border-t border-slate-100 flex justify-center w-full">
@@ -299,7 +297,7 @@ export function DashboardHomeView() {
                 Lleva el control total de tus proveedores: gestiona su
                 información documental, emite certificados de registro y asegura
                 la actualización anual en cumplimiento con las Normas de Control
-                Interno de la SUNAI .
+                Interno de la SUNAI.
               </CardDescription>
             </CardHeader>
             <CardContent className="p-0 mt-1.5 pt-1.5 border-t border-slate-100 flex justify-center w-full">
@@ -337,9 +335,8 @@ export function DashboardHomeView() {
               </h3>
               <p className="text-teal-50 text-[11px] md:text-xs max-w-xl leading-snug mt-1 font-semibold">
                 Desbloquea la generación automática de tus expedientes de
-                Contrataciones Públicas, el análisis de cumplimiento porcentual
-                de tus expedientes, gestión avanzada de los proveedores
-                registrados al instante.
+                contrataciones públicas, el análisis porcentual de cumplimiento
+                y la gestión avanzada de tus proveedores.
               </p>
             </div>
           </div>

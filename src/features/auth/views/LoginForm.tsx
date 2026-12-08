@@ -88,7 +88,7 @@ export function LoginForm() {
             </div>
             <h1 className="app-title">Bienvenido</h1>
             <p className="text-sm text-[#66686A] mt-2">
-              Ingresa tus credenciales para acceder al sistema
+              Ingresa tus credenciales para acceder
             </p>
           </div>
 
@@ -184,7 +184,7 @@ export function LoginForm() {
               href="/register"
               className="font-bold text-[#0091B2] hover:text-[#005282]"
             >
-              Registrate AQUÍ
+              Regístrate aquí
             </Link>
           </div>
         </div>
