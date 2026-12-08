@@ -16,7 +16,7 @@ const services = [
     title: 'Cursos Virtuales',
     description:
       'Eleva tu perfil profesional con Universitas Academy, la plataforma de formación en línea que te conecta con el conocimiento de vanguardia en derecho y administración pública.',
-    buttonText: 'Mas información',
+    buttonText: 'Más información',
     href: 'https://universitas.academy/',
     target: '_blank',
     rel: 'noopener noreferrer',
@@ -36,7 +36,7 @@ const services = [
     title: 'Ágora',
     description:
       'Ágora es un espacio diseñado para que los profesionales puedan publicar sus artículos de investigación o de opinión y noticias.',
-    buttonText: 'Inscríbete aquí',
+    buttonText: 'Visita Ágora',
     href: 'https://agora.universitasfundacion.com/category/universitas-legal/',
     target: '_blank',
     rel: 'noopener noreferrer',
@@ -68,7 +68,7 @@ export function AboutUsView() {
     <div className="flex-1 w-full max-h-full overflow-hidden flex flex-col bg-gray-50/50">
       <div className="flex-1 overflow-y-auto w-full p-6 md:p-8 lg:p-10">
         <div className="max-w-6xl mx-auto">
-          <h1 className="app-title text-center mb-10">Conócenos</h1>
+          <h1 className="app-title text-center mb-10">Formación</h1>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
             {services.map((service, index) => (
               <ServiceCard key={index} {...service} />

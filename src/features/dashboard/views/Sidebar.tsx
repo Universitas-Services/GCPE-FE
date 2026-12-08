@@ -283,10 +283,10 @@ export function Sidebar({ className }: SidebarProps) {
           active: pathname.startsWith('/consultor-ia'),
         },
         {
-          label: 'Conócenos',
+          label: 'Formación',
           icon: IoEarthOutline,
-          href: '/conocenos',
-          active: pathname.startsWith('/conocenos'),
+          href: '/formacion',
+          active: pathname.startsWith('/formacion'),
         },
         {
           label: 'Repositorio legal',
@@ -655,10 +655,10 @@ export function MobileSidebar() {
           active: pathname.startsWith('/consultor-ia'),
         },
         {
-          label: 'Conocenos',
+          label: 'Formación',
           icon: IoEarthOutline,
-          href: '/conocenos',
-          active: pathname.startsWith('/conocenos'),
+          href: '/formacion',
+          active: pathname.startsWith('/formacion'),
         },
         {
           label: 'Repositorio legal',

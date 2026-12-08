@@ -7,7 +7,7 @@ const legalServices = [
     description:
       'Accede a un compendio normativo completo, doctrina administrativa y jurisprudencia esencial para fortalecer el control fiscal en todos los niveles del sector público.',
     buttonText: 'Ingresa aquí',
-    href: 'https://universitas.legal/control-fiscal/',
+    href: 'https://universitas.legal/biblioteca-legal-control-fiscal/',
     target: '_blank',
     rel: 'noopener noreferrer',
   },
@@ -17,7 +17,7 @@ const legalServices = [
     description:
       'Accede a normativa especializada, doctrina administrativa y jurisprudencia clave para garantizar contrataciones públicas sostenibles, transparentes y ajustadas al interés general.',
     buttonText: 'Ingresa aquí',
-    href: 'https://universitas.legal/biblioteca-contratacion-publica/',
+    href: 'https://universitas.legal/biblioteca-legal-contrataciones-publicas/',
     target: '_blank',
     rel: 'noopener noreferrer',
   },
@@ -27,7 +27,7 @@ const legalServices = [
     description:
       'Explora y descarga decretos, acuerdos y resoluciones de cientos de municipios, con acceso abierto y colaborativo para impulsar gobiernos más transparentes, eficientes y conectados con su comunidad.',
     buttonText: 'Ingresa aquí',
-    href: 'https://universitas.legal/biblioteca-de-ordenanzas-municipales/',
+    href: 'https://universitas.legal/biblioteca-legal-ordenanzas-municipales/',
     target: '_blank',
     rel: 'noopener noreferrer',
   },
