@@ -29,10 +29,9 @@ export function ManualForm() {
     toast.info(
       <span className="text-slate-800 font-medium">
         Estamos elaborando tu manual. En breve podrás descargarlo desde tu
-        correo electrónico. Serás redireccionado a la página de inicio en 4
-        segundos.
+        correo electrónico. Serás redirigido a la página de inicio.
       </span>,
-      { position: 'top-center', duration: 4000 }
+      { position: 'bottom-center', duration: 4000 }
     );
 
     // Fire-and-forget: lanzar la petición sin bloquear la redirección ni el proxy
@@ -42,17 +41,17 @@ export function ManualForm() {
           <span className="text-slate-800 font-medium">
             Tu manual ha sido elaborado y enviado a tu correo electrónico.
           </span>,
-          { position: 'top-center', duration: 6000 }
+          { position: 'bottom-center', duration: 6000 }
         );
       })
       .catch((error) => {
         console.error(error);
         toast.error(
           <span className="text-slate-800 font-medium">
-            Fallo en el envío del correo electrónico, por favor intente
-            nuevamente o contacte a soporte
+            No pudimos enviar tu manual. Inténtalo de nuevo o escríbenos a
+            soporte.
           </span>,
-          { position: 'top-center', duration: 6000 }
+          { position: 'bottom-center', duration: 6000 }
         );
       });
 
@@ -82,9 +81,11 @@ export function ManualForm() {
               htmlFor="correo_electronico_manual"
               className="text-base font-medium"
             >
-              1. Indique correo electrónico donde enviar su manual
+              1. Indica el correo electrónico donde quieres recibir tu manual
             </Label>
-            <p className="text-[13px] text-slate-500 italic font-medium mt-1"></p>
+            <p className="form-label-ejemplo mt-1">
+              Ejemplo: compras@institucion.gob.ve
+            </p>
             <Input
               id="correo_electronico_manual"
               type="email"
@@ -103,9 +104,11 @@ export function ManualForm() {
               htmlFor="nombre_institucion_ente"
               className="text-base font-medium"
             >
-              2. Indique el Nombre de la Institución / Ente / Órgano.
+              2. Indica el nombre de la institución, ente u órgano.
             </Label>
-            <p className="text-[13px] text-slate-500 italic font-medium mt-1"></p>
+            <p className="form-label-ejemplo mt-1">
+              Ejemplo: Instituto Nacional de Tránsito Terrestre
+            </p>
             <Input
               id="nombre_institucion_ente"
               {...register('nombre_institucion_ente')}
@@ -123,10 +126,9 @@ export function ManualForm() {
               htmlFor="siglas_institucion_ente"
               className="text-base font-medium"
             >
-              3. Indique el Acrónimo y/o siglas de la Institución / Ente /
-              Órgano.
+              3. Indica las siglas de la institución, ente u órgano.
             </Label>
-            <p className="text-[13px] text-slate-500 italic font-medium mt-1"></p>
+            <p className="form-label-ejemplo mt-1">Ejemplo: INTT</p>
             <Input
               id="siglas_institucion_ente"
               {...register('siglas_institucion_ente')}
@@ -144,11 +146,13 @@ export function ManualForm() {
               htmlFor="nombre_unidad_admin_financiera"
               className="text-base font-medium"
             >
-              4. Indique el Nombre de la unidad / Gerencia y/u Oficina
-              responsable de la gestión Administrativa y Financiera de la
-              Institución / Ente / Órgano.
+              4. Indica el nombre de la unidad, gerencia u oficina responsable
+              de la gestión administrativa y financiera de la institución, ente
+              u órgano.
             </Label>
-            <p className="text-[13px] text-slate-500 italic font-medium mt-1"></p>
+            <p className="form-label-ejemplo mt-1">
+              Ejemplo: Gerencia de Administración y Finanzas
+            </p>
             <Input
               id="nombre_unidad_admin_financiera"
               {...register('nombre_unidad_admin_financiera')}
@@ -168,11 +172,13 @@ export function ManualForm() {
               htmlFor="nombre_unidad_sistemas_tecnologia"
               className="text-base font-medium"
             >
-              5. Indique el Nombre de la Unidad / Gerencia y/u Oficina
-              responsable del Área de Sistema y Tecnología de la Institución /
-              Ente / Órgano.
+              5. Indica el nombre de la unidad, gerencia u oficina responsable
+              del área de sistemas y tecnología de la institución, ente u
+              órgano.
             </Label>
-            <p className="text-[13px] text-slate-500 italic font-medium mt-1"></p>
+            <p className="form-label-ejemplo mt-1">
+              Ejemplo: Oficina de Tecnología de la Información
+            </p>
             <Input
               id="nombre_unidad_sistemas_tecnologia"
               {...register('nombre_unidad_sistemas_tecnologia')}

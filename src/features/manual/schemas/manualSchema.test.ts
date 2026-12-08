@@ -45,7 +45,7 @@ describe('Manual Feature: manualSchema', () => {
       expect(result.success).toBe(false);
       if (!result.success) {
         expect(result.error.issues[0].message).toBe(
-          'Debe ser un correo electrónico válido'
+          'Escribe un correo electrónico válido.'
         );
       }
     });
@@ -65,7 +65,7 @@ describe('Manual Feature: manualSchema', () => {
       expect(result.success).toBe(false);
       if (!result.success) {
         expect(result.error.issues[0].message).toBe(
-          'El nombre de la Institución/Ente/Órgano es obligatorio'
+          'El nombre de la institución, ente u órgano es obligatorio'
         );
       }
     });
@@ -82,7 +82,7 @@ describe('Manual Feature: manualSchema', () => {
       expect(result.success).toBe(false);
       if (!result.success) {
         expect(result.error.issues[0].message).toBe(
-          'El acrónimo o siglas son obligatorios'
+          'Las siglas son obligatorias'
         );
       }
     });
@@ -99,7 +99,7 @@ describe('Manual Feature: manualSchema', () => {
       expect(result.success).toBe(false);
       if (!result.success) {
         expect(result.error.issues[0].message).toBe(
-          'El nombre de la unidad administrativa/financiera es obligatorio'
+          'El nombre de la unidad administrativa y financiera es obligatorio'
         );
       }
     });
@@ -116,7 +116,7 @@ describe('Manual Feature: manualSchema', () => {
       expect(result.success).toBe(false);
       if (!result.success) {
         expect(result.error.issues[0].message).toBe(
-          'El nombre de la unidad de sistemas/tecnología es obligatorio'
+          'El nombre de la unidad de sistemas y tecnología es obligatorio'
         );
       }
     });

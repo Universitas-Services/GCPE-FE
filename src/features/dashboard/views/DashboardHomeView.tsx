@@ -108,7 +108,7 @@ export function DashboardHomeView() {
                     <Book className="w-4 h-4 text-[#005496]" />
                   </div>
                   <CardTitle className="dashboard-card-title text-[#005282]">
-                    Manual de procedimientos express
+                    Manual de procedimientos
                   </CardTitle>
                 </div>
                 <CardDescription className="form-label-ejemplo">
