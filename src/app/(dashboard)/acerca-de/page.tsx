@@ -3,7 +3,7 @@ import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Acerca de',
-  description: 'Acerca de Gestor de Contrataciones',
+  description: 'Acerca de ContratarVE Express',
 };
 
 export default function AcercaDePage() {
