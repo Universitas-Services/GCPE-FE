@@ -58,6 +58,7 @@ import {
   PencilSquareIcon,
   InformationCircleIcon,
 } from '@heroicons/react/24/outline';
+import { Copyright } from '@/components/shared/Copyright';
 
 const ICON_STYLE = { width: '18px', height: '18px' };
 
@@ -554,12 +555,7 @@ export function Sidebar({ className }: SidebarProps) {
           {/* Copyright - visible solo cuando NO está colapsado */}
           {!isSidebarCollapsed && (
             <div className="px-3 pb-4 text-center">
-              <p
-                className="text-[7px] font-bold text-[#727272] leading-tight"
-                style={{ fontFamily: 'Inter, sans-serif' }}
-              >
-                Copyright © 2026 Universitas Services | GESTOR CONTRATACIONES
-              </p>
+              <Copyright />
             </div>
           )}
         </div>
@@ -808,12 +804,7 @@ export function MobileSidebar() {
                 <UserNav />
               </div>
               <div className="px-4 pb-4 text-center">
-                <p
-                  className="text-[7px] font-bold text-[#727272] leading-tight"
-                  style={{ fontFamily: 'Inter, sans-serif' }}
-                >
-                  Copyright © 2026 Universitas Services | GESTOR CONTRATACIONES
-                </p>
+                <Copyright />
               </div>
             </div>
           </SheetContent>

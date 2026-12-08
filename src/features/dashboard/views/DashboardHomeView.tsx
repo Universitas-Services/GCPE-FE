@@ -30,6 +30,7 @@ import {
   FileText,
 } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Copyright } from '@/components/shared/Copyright';
 
 export function DashboardHomeView() {
   const [profile, setProfile] = useState<ProfileResponse | null>(null);
@@ -377,12 +378,7 @@ export function DashboardHomeView() {
 
         {/* Copyright */}
         <div className="px-3 pb-2 pt-1 text-center">
-          <p
-            className="text-[7px] font-bold text-[#727272] leading-tight"
-            style={{ fontFamily: 'Inter, sans-serif' }}
-          >
-            Copyright © 2026 Universitas Services | GESTOR CONTRATACIONES
-          </p>
+          <Copyright />
         </div>
       </div>
 

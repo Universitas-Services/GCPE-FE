@@ -99,7 +99,7 @@ export function ProUpgradeModal({ isOpen, onClose }: ProUpgradeModalProps) {
             className="text-xl font-semibold text-[#005282] leading-tight mb-3"
             style={{ fontFamily: 'Inter, sans-serif' }}
           >
-            Potencia tu gestión con la versión PRO
+            Potencia tu gestión con ContratarVE Pro
           </h2>
 
           {/* Subtitle */}
