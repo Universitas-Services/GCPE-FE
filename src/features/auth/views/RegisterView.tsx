@@ -18,11 +18,11 @@ function RegisterContent() {
         <div className="flex flex-col items-center text-center">
           <div className="relative w-full max-w-md animate-in fade-in zoom-in duration-700">
             <Image
-              src="/logo-con-letra-blanco.png"
-              alt="Sistema Integrado de Selección de Contratista"
-              width={350}
-              height={350}
-              className="object-contain drop-shadow-xl"
+              src="/img_app/contratarve-express-horizontal.svg"
+              alt="ContratarVE Express"
+              width={420}
+              height={64}
+              className="mx-auto h-auto w-full max-w-[420px]"
               priority
             />
           </div>

@@ -12,8 +12,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'Admin Panel - GCPE',
-  description: 'Panel Administrativo GCPE - Universitas',
+  title: 'Panel administrativo',
+  description: 'Panel administrativo de ContratarVE Express',
 };
 
 export default function AdminLayout({

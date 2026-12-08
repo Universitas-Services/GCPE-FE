@@ -9,8 +9,8 @@ export function AcercaDeView() {
         <div className="flex flex-col md:flex-row items-center md:items-start gap-6 mb-10">
           <div className="flex-shrink-0">
             <Image
-              src="/logo.png"
-              alt="Universitas Legal Logo"
+              src="/img_app/contratarve-express-simbolo.svg"
+              alt="ContratarVE Express"
               width={100}
               height={100}
               className="object-contain"

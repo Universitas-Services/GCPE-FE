@@ -103,10 +103,10 @@ export function AppSidebar() {
       >
         {!isSidebarCollapsed && (
           <Image
-            src="/logo-con-letra.png"
-            alt="Universitas Logo"
-            width={170}
-            height={50}
+            src="/img_app/contratarve-express-horizontal.svg"
+            alt="ContratarVE Express"
+            width={196}
+            height={30}
             className="object-contain"
             priority
           />

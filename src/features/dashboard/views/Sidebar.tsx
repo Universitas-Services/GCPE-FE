@@ -524,10 +524,10 @@ export function Sidebar({ className }: SidebarProps) {
             {!isSidebarCollapsed && (
               <div className="flex-1 flex justify-center pr-8">
                 <Image
-                  src="/logo-con-letra.png"
-                  alt="Universitas Logo"
-                  width={170}
-                  height={50}
+                  src="/img_app/contratarve-express-horizontal.svg"
+                  alt="ContratarVE Express"
+                  width={196}
+                  height={30}
                   className="object-contain"
                   priority
                 />
@@ -690,15 +690,12 @@ export function MobileSidebar() {
             <div className="space-y-4 py-4 h-full flex flex-col">
               <div className="px-4 py-2 flex items-center gap-2 mb-6">
                 <Image
-                  src="/logo.png"
-                  alt="Logo"
-                  width={40}
-                  height={40}
+                  src="/img_app/contratarve-express-horizontal.svg"
+                  alt="ContratarVE Express"
+                  width={196}
+                  height={30}
                   className="object-contain"
                 />
-                <h2 className="text-xl font-bold text-[#0b1e4c]">
-                  Universitas
-                </h2>
               </div>
 
               <div className="flex-1 px-4 w-full h-[calc(100vh-160px)] overflow-y-auto [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-gray-200 [&::-webkit-scrollbar-thumb]:rounded-full hover:[&::-webkit-scrollbar-thumb]:bg-gray-300">

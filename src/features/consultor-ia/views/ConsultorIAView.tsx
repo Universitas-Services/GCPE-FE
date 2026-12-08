@@ -28,7 +28,10 @@ export const ConsultorIAView: React.FC = () => {
     <div className="flex flex-col h-[calc(100vh-12rem)] w-full max-w-4xl mx-auto bg-slate-50 border rounded-lg shadow-xl">
       <div className="flex items-center p-4 border-b bg-white rounded-t-lg">
         <Avatar className="h-10 w-10 mr-4">
-          <AvatarImage src="/logo.png" alt="ConsultorIA" />
+          <AvatarImage
+            src="/img_app/contratarve-express-simbolo.svg"
+            alt="ConsultorIA"
+          />
           <AvatarFallback className="bg-[#005282] text-white">
             IA
           </AvatarFallback>
@@ -49,7 +52,10 @@ export const ConsultorIAView: React.FC = () => {
           >
             {!msg.isUser && (
               <Avatar className="h-8 w-8">
-                <AvatarImage src="/logo.png" alt="ConsultorIA" />
+                <AvatarImage
+                  src="/img_app/contratarve-express-simbolo.svg"
+                  alt="ConsultorIA"
+                />
                 <AvatarFallback className="bg-[#005282] text-white">
                   IA
                 </AvatarFallback>
