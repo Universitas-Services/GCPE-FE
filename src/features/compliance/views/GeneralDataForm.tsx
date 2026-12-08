@@ -3,7 +3,7 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { format } from 'date-fns';
+import { format, endOfDay } from 'date-fns';
 import { useEffect } from 'react';
 
 import { Input } from '@/components/ui/input';
@@ -22,9 +22,13 @@ const formSchema = z.object({
   unitName: z
     .string()
     .min(1, { message: 'La unidad u oficina es obligatoria.' }),
-  reviewDate: z.date({
-    message: 'La fecha de revisión es obligatoria.',
-  }),
+  reviewDate: z
+    .date({
+      message: 'La fecha de revisión es obligatoria.',
+    })
+    .refine((fecha) => fecha <= endOfDay(new Date()), {
+      message: 'La fecha de revisión no puede ser futura.',
+    }),
   reviewerName: z
     .string()
     .min(1, { message: 'El nombre del evaluador es obligatorio.' }),
@@ -96,8 +100,8 @@ export function GeneralDataForm() {
             Dirección de correo electrónico
           </Label>
           <p className="form-label-ejemplo mt-1">
-            Correo electronico donde se enviara el documento Compliance. ||
-            Ejemplo: prueba@gmail.com{' '}
+            Correo electrónico donde recibirás el reporte de compliance.
+            Ejemplo: prueba@gmail.com
           </p>
           <Input
             id="email"
@@ -159,6 +163,7 @@ export function GeneralDataForm() {
           <SharedDatePicker
             error={Boolean(errors.reviewDate)}
             value={reviewDate ? format(reviewDate, 'yyyy-MM-dd') : ''}
+            max={format(new Date(), 'yyyy-MM-dd')}
             onChange={(e) => {
               if (e.target.value) {
                 // Ajustamos la fecha para guardarla como Date que Zod espera

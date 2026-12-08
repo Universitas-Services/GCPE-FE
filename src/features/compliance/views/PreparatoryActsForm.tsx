@@ -36,7 +36,7 @@ const PREPARATORY_ACTS_QUESTIONS = [
   {
     id: 5,
     question:
-      '¿El expediente de contrataciones incluyó la publicación del llamado en el portal web del órgano u ente?',
+      '¿El expediente de contrataciones incluyó la publicación del llamado en el portal web del órgano o ente?',
     citation:
       'Artículos 19, 20, 79, 80 LCP; 32.5, 103, RLCP; 31, 32 LOPA; 6 LCC; 38.5, 91.1.9 LOCGR; 34 (2) NORMAS DE CONTROL INTERNO SUNAI.',
   },
