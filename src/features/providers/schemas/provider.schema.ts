@@ -64,14 +64,16 @@ export const providerSchema = z.object({
     .min(1, 'El patrimonio es obligatorio')
     .regex(
       /^(0|[1-9]\d{0,2}([.,]?\d{3})*|\d+)([.,]\d{1,2})?$/,
-      'Monto inválido. Use formato correcto (ej. 1000, 1000.50, 1.000,50)'
+      'Monto inválido. Ejemplo: 1.500,00'
     ),
   nivel_contratacion: z
     .string({ message: 'El nivel de contratación es obligatorio' })
     .min(1, 'El nivel de contratación es obligatorio'),
 
   // Step 4
-  desea_version_pro_proveedores: z.boolean().optional(),
+  desea_version_pro_proveedores: z.boolean({
+    message: 'Selecciona Sí o No para finalizar el registro.',
+  }),
 });
 
 export type ProviderSchema = z.infer<typeof providerSchema>;

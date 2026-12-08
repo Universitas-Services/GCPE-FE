@@ -1,20 +1,15 @@
-import { Search, Filter } from 'lucide-react';
+import { Search, ArrowDownAZ } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from '@/components/ui/popover';
 
 interface ProviderFilterProps {
   onSearch: (value: string) => void;
-  onSortChange: (sort: 'alphabetical' | 'razon_social') => void;
+  onSortAlphabetical: () => void;
 }
 
 export function ProviderFilter({
   onSearch,
-  onSortChange,
+  onSortAlphabetical,
 }: ProviderFilterProps) {
   return (
     <div className="flex flex-col sm:flex-row gap-4 mb-6 justify-between items-center">
@@ -28,35 +23,14 @@ export function ProviderFilter({
       </div>
 
       <div className="flex gap-2 w-full sm:w-auto">
-        <Popover>
-          <PopoverTrigger asChild>
-            <Button variant="outline" className="gap-2 bg-white">
-              <Filter className="h-4 w-4" />
-              Filtros
-            </Button>
-          </PopoverTrigger>
-          <PopoverContent align="end" className="w-[200px] p-2">
-            <div className="space-y-1">
-              <p className="text-xs font-semibold text-gray-500 mb-2 px-2">
-                Ordenar por
-              </p>
-              <Button
-                variant="ghost"
-                className="w-full justify-start h-8 text-sm font-normal"
-                onClick={() => onSortChange('alphabetical')}
-              >
-                Orden Alfabético
-              </Button>
-              <Button
-                variant="ghost"
-                className="w-full justify-start h-8 text-sm font-normal"
-                onClick={() => onSortChange('razon_social')}
-              >
-                Razón Social
-              </Button>
-            </div>
-          </PopoverContent>
-        </Popover>
+        <Button
+          variant="outline"
+          className="gap-2 bg-white"
+          onClick={onSortAlphabetical}
+        >
+          <ArrowDownAZ className="h-4 w-4" />
+          Organizar por orden alfabético
+        </Button>
       </div>
     </div>
   );

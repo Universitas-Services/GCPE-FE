@@ -66,11 +66,13 @@ export function ProviderTable({ providers, isLoading }: ProviderTableProps) {
                   {provider.correo_proveedor}
                 </td>
                 <td className="px-6 py-4 text-gray-600">
-                  {provider.area_especialidad}
+                  {provider.area_especialidad === 'Servicio'
+                    ? 'Servicios'
+                    : provider.area_especialidad}
                 </td>
                 <td className="px-6 py-4">
                   <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#0097b2] text-white">
-                    Disponible pro
+                    Disponible en ContratarVE Pro
                   </span>
                 </td>
                 <td className="px-6 py-4 text-gray-600">
