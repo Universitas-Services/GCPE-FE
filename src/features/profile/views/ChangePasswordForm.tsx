@@ -76,7 +76,7 @@ export const ChangePasswordForm = () => {
       <CardContent>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="currentPassword">Contraseña anterior</Label>
+            <Label htmlFor="currentPassword">Contraseña actual</Label>
             <Input
               id="currentPassword"
               type="password"

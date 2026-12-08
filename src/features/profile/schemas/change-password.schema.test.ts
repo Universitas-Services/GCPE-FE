@@ -26,7 +26,7 @@ describe('Profile Feature: changePasswordSchema', () => {
         expect(
           result.error.issues.some(
             (i) =>
-              i.message === 'La contraseña anterior es obligatoria' &&
+              i.message === 'La contraseña actual es obligatoria' &&
               i.path.includes('currentPassword')
           )
         ).toBe(true);

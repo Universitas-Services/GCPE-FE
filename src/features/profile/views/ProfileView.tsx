@@ -5,7 +5,7 @@ import { EditProfileForm } from './EditProfileForm';
 import { ChangePasswordForm } from './ChangePasswordForm';
 import { DeleteAccountView } from './DeleteAccountView';
 import { Button } from '@/components/ui/button';
-import { Settings, KeyRound, Trash2, List } from 'lucide-react';
+import { Settings, KeyRound, Trash2 } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { FormHeader } from '@/components/shared/FormHeader';
 
@@ -29,21 +29,13 @@ export const ProfileView = () => {
 
   return (
     <div className="max-w-6xl mx-auto p-4 md:p-8 bg-background">
-      <FormHeader title="Gestión de perfil" className="text-center mb-8" />
+      <FormHeader
+        title="Perfil"
+        description="Gestiona la información de tu cuenta y tu configuración de seguridad."
+        className="text-center mb-8"
+      />
 
       <Card className="bg-white rounded-xl shadow-md overflow-hidden min-h-[600px]">
-        {/* Header Section */}
-        <div className="p-6 md:p-8 border-b border-gray-100 flex items-center gap-4">
-          <List className="w-8 h-8 text-[#003366]" />
-          <div>
-            <h2 className="app-title">Configuración de tu perfil</h2>
-            <p className="text-gray-500 text-sm italic mt-[22.5px]">
-              Gestiona la información de tu cuenta y tu configuración de
-              seguridad.
-            </p>
-          </div>
-        </div>
-
         {/* Layout Section */}
         <div className="flex flex-col md:flex-row h-full">
           {/* Sidebar Menu */}

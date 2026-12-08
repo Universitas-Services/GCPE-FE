@@ -162,7 +162,7 @@ function UserNav() {
           </a>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
-          <Link href="/profile">Gestión de perfil</Link>
+          <Link href="/perfil">Gestión de perfil</Link>
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem

@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
     return [
       // «Conócenos» pasó a llamarse «Formación».
       { source: '/conocenos', destination: '/formacion', permanent: true },
+      { source: '/profile', destination: '/perfil', permanent: true },
     ];
   },
 };

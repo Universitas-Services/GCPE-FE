@@ -4,7 +4,7 @@ export const changePasswordSchema = z
   .object({
     currentPassword: z
       .string()
-      .min(1, { message: 'La contraseña anterior es obligatoria' }),
+      .min(1, { message: 'La contraseña actual es obligatoria' }),
     newPassword: z.string().min(6, {
       message: 'La nueva contraseña debe tener al menos 6 caracteres',
     }),
