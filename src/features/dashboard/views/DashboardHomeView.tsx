@@ -31,6 +31,7 @@ import {
 } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Copyright } from '@/components/shared/Copyright';
+import { CONTRATARVE_PRO_WHATSAPP_URL } from '@/lib/contratarve';
 
 export function DashboardHomeView() {
   const [profile, setProfile] = useState<ProfileResponse | null>(null);
@@ -226,16 +227,21 @@ export function DashboardHomeView() {
               </CardDescription>
             </CardHeader>
             <CardContent className="p-0 mt-1.5 pt-1.5 border-t border-slate-100 flex justify-center w-full">
-              <Link href="/pro" className="z-10 flex justify-center">
+              <a
+                href={CONTRATARVE_PRO_WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="z-10 flex justify-center"
+              >
                 <Button
                   variant="secondary"
                   size="sm"
                   className="w-full md:w-auto bg-white text-[#0091BE] hover:bg-slate-50 shadow-md border-0 font-bold gap-1.5 h-8 px-4 text-xs hover:scale-105 transition-transform cursor-pointer"
                 >
-                  Actualizar a la versión PRO{' '}
+                  Actualizar a ContratarVE Pro{' '}
                   <ArrowRight className="w-3.5 h-3.5 ml-1" />
                 </Button>
-              </Link>
+              </a>
             </CardContent>
           </Card>
 
@@ -259,16 +265,21 @@ export function DashboardHomeView() {
               </CardDescription>
             </CardHeader>
             <CardContent className="p-0 mt-1.5 pt-1.5 border-t border-slate-100 flex justify-center w-full">
-              <Link href="/pro" className="z-10 flex justify-center">
+              <a
+                href={CONTRATARVE_PRO_WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="z-10 flex justify-center"
+              >
                 <Button
                   variant="secondary"
                   size="sm"
                   className="w-full md:w-auto bg-white text-[#0091BE] hover:bg-slate-50 shadow-md border-0 font-bold gap-1.5 h-8 px-4 text-xs hover:scale-105 transition-transform cursor-pointer"
                 >
-                  Actualizar a la versión PRO{' '}
+                  Actualizar a ContratarVE Pro{' '}
                   <ArrowRight className="w-3.5 h-3.5 ml-1" />
                 </Button>
-              </Link>
+              </a>
             </CardContent>
           </Card>
 
@@ -292,16 +303,21 @@ export function DashboardHomeView() {
               </CardDescription>
             </CardHeader>
             <CardContent className="p-0 mt-1.5 pt-1.5 border-t border-slate-100 flex justify-center w-full">
-              <Link href="/pro" className="z-10 flex justify-center">
+              <a
+                href={CONTRATARVE_PRO_WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="z-10 flex justify-center"
+              >
                 <Button
                   variant="secondary"
                   size="sm"
                   className="w-full md:w-auto bg-white text-[#0091BE] hover:bg-slate-50 shadow-md border-0 font-bold gap-1.5 h-8 px-4 text-xs hover:scale-105 transition-transform cursor-pointer"
                 >
-                  Actualizar a la versión PRO{' '}
+                  Actualizar a ContratarVE Pro{' '}
                   <ArrowRight className="w-3.5 h-3.5 ml-1" />
                 </Button>
-              </Link>
+              </a>
             </CardContent>
           </Card>
         </div>
@@ -328,16 +344,21 @@ export function DashboardHomeView() {
             </div>
           </div>
 
-          <Link href="/pro" className="z-10 w-full md:w-auto mt-2 md:mt-0">
+          <a
+            href={CONTRATARVE_PRO_WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="z-10 w-full md:w-auto mt-2 md:mt-0"
+          >
             <Button
               variant="secondary"
               size="sm"
               className="w-full md:w-auto bg-white text-[#0091BE] hover:bg-slate-50 shadow-md border-0 font-bold gap-2 h-10 px-6 text-sm hover:scale-105 transition-transform cursor-pointer"
             >
-              Actualizar a la versión PRO{' '}
+              Actualizar a ContratarVE Pro{' '}
               <ArrowRight className="w-4 h-4 ml-1" />
             </Button>
-          </Link>
+          </a>
         </div>
 
         {/* Social Networks */}

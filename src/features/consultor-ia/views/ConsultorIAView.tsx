@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { IoLogoWhatsapp } from 'react-icons/io5';
 import { cn } from '@/lib/utils';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
+import { CONTRATARVE_PRO_WHATSAPP_URL } from '@/lib/contratarve';
 
 interface Message {
   text: string;
@@ -82,12 +83,12 @@ export const ConsultorIAView: React.FC = () => {
           className="w-full h-12 bg-[#0097b2] hover:bg-[#008299] text-white font-semibold"
         >
           <a
-            href="https://universitas.myflodesk.com/ae-pro"
+            href={CONTRATARVE_PRO_WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
           >
             <IoLogoWhatsapp className="mr-2 h-6 w-6" />
-            Activa el Consultor IA con la versión PRO
+            Activa el Consultor IA con ContratarVE Pro
           </a>
         </Button>
       </div>

@@ -59,6 +59,8 @@ import {
   InformationCircleIcon,
 } from '@heroicons/react/24/outline';
 import { Copyright } from '@/components/shared/Copyright';
+import { CONTRATARVE_PRO_WHATSAPP_URL } from '@/lib/contratarve';
+import { ProBadge } from '@/components/shared/ProBadge';
 
 const ICON_STYLE = { width: '18px', height: '18px' };
 
@@ -151,7 +153,13 @@ function UserNav() {
         </div>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>
-          <Link href="/pro">Actualizar a cuenta pro</Link>
+          <a
+            href={CONTRATARVE_PRO_WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Actualizar a ContratarVE Pro
+          </a>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
           <Link href="/profile">Gestión de perfil</Link>
@@ -362,9 +370,12 @@ export function Sidebar({ className }: SidebarProps) {
                       )}
                     />
                     {(!isSidebarCollapsed || isMobile) && (
-                      <span className="whitespace-normal leading-tight text-left break-words flex-1 text-[13.5px]">
-                        {route.label}
-                      </span>
+                      <>
+                        <span className="whitespace-normal leading-tight text-left break-words flex-1 text-[13.5px]">
+                          {route.label}
+                        </span>
+                        <ProBadge className="ml-2" />
+                      </>
                     )}
                   </>
                 ) : (
@@ -746,6 +757,7 @@ export function MobileSidebar() {
                                   <span className="whitespace-normal leading-tight text-left break-words flex-1 text-[13.5px]">
                                     {route.label}
                                   </span>
+                                  <ProBadge className="ml-2" />
                                 </>
                               ) : (
                                 <>
