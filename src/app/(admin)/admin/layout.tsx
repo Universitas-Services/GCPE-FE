@@ -1,15 +1,8 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
 import { TooltipProvider } from '@/components/ui/tooltip';
 
 import { AdminProvider } from '@/features/admin/context/AdminContext';
 import './globals.css';
-
-const inter = Inter({
-  variable: '--font-sans',
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-});
 
 export const metadata: Metadata = {
   title: 'Panel administrativo',
@@ -21,10 +14,10 @@ export default function AdminLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // La fuente Inter la carga el layout raíz (fuente variable, pesos 100–900);
+  // no se vuelve a cargar aquí.
   return (
-    <div
-      className={`${inter.variable} min-h-full flex flex-col font-sans h-full antialiased`}
-    >
+    <div className="min-h-full flex flex-col font-sans h-full antialiased">
       <AdminProvider>
         <TooltipProvider>{children}</TooltipProvider>
       </AdminProvider>
