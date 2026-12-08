@@ -47,7 +47,7 @@ export const Step3Capacity: React.FC = () => {
             className={`w-full h-10 ${
               errors.actividad_comercial_principal ? 'border-red-500' : ''
             }`}
-            placeholder="Ingrese su actividad comercial principal"
+            placeholder="Escribe la actividad comercial principal del proveedor"
           />
           {errors.actividad_comercial_principal && (
             <p className="text-red-500 text-sm mt-1">

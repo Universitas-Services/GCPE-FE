@@ -69,15 +69,15 @@ describe('ManualForm Integration Tests', () => {
 
     // Zod disparará mensajes de error para cada campo vacío requerido
     expect(
-      await screen.findByText('El correo electrónico es requerido')
+      await screen.findByText('El correo electrónico es obligatorio')
     ).toBeInTheDocument();
     expect(
       await screen.findByText(
-        'El nombre de la Institución/Ente/Órgano es requerido'
+        'El nombre de la Institución/Ente/Órgano es obligatorio'
       )
     ).toBeInTheDocument();
     expect(
-      await screen.findByText('El acrónimo o siglas son requeridos')
+      await screen.findByText('El acrónimo o siglas son obligatorios')
     ).toBeInTheDocument();
 
     expect(manualService.createManual).not.toHaveBeenCalled();

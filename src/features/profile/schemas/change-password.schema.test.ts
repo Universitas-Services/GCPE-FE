@@ -23,7 +23,13 @@ describe('Profile Feature: changePasswordSchema', () => {
       const result = changePasswordSchema.safeParse(data);
       expect(result.success).toBe(false);
       if (!result.success) {
-        expect(result.error.issues.some((i) => i.message === 'La contraseña anterior es requerida' && i.path.includes('currentPassword'))).toBe(true);
+        expect(
+          result.error.issues.some(
+            (i) =>
+              i.message === 'La contraseña anterior es obligatoria' &&
+              i.path.includes('currentPassword')
+          )
+        ).toBe(true);
       }
     });
 
@@ -36,7 +42,14 @@ describe('Profile Feature: changePasswordSchema', () => {
       const result = changePasswordSchema.safeParse(data);
       expect(result.success).toBe(false);
       if (!result.success) {
-        expect(result.error.issues.some((i) => i.message === 'La nueva contraseña debe tener al menos 6 caracteres' && i.path.includes('newPassword'))).toBe(true);
+        expect(
+          result.error.issues.some(
+            (i) =>
+              i.message ===
+                'La nueva contraseña debe tener al menos 6 caracteres' &&
+              i.path.includes('newPassword')
+          )
+        ).toBe(true);
       }
     });
 
@@ -50,7 +63,9 @@ describe('Profile Feature: changePasswordSchema', () => {
       expect(result.success).toBe(false);
       if (!result.success) {
         // Validation fails at min(1) before the custom refine, or both
-        expect(result.error.issues.some((i) => i.path.includes('confirmPassword'))).toBe(true);
+        expect(
+          result.error.issues.some((i) => i.path.includes('confirmPassword'))
+        ).toBe(true);
       }
     });
   });
@@ -65,7 +80,13 @@ describe('Profile Feature: changePasswordSchema', () => {
       const result = changePasswordSchema.safeParse(data);
       expect(result.success).toBe(false);
       if (!result.success) {
-        expect(result.error.issues.some((i) => i.message === 'Las contraseñas no coinciden' && i.path.includes('confirmPassword'))).toBe(true);
+        expect(
+          result.error.issues.some(
+            (i) =>
+              i.message === 'Las contraseñas no coinciden' &&
+              i.path.includes('confirmPassword')
+          )
+        ).toBe(true);
       }
     });
   });

@@ -16,8 +16,8 @@ import { profileService } from '@/features/profile/services/profile.service';
 import Swal from 'sweetalert2';
 
 const completeProfileSchema = z.object({
-  institucion: z.string().min(1, 'La institución es requerida'),
-  cargo: z.string().min(1, 'El cargo es requerido'),
+  institucion: z.string().min(1, 'La institución es obligatoria'),
+  cargo: z.string().min(1, 'El cargo es obligatorio'),
 });
 
 type CompleteProfileValues = z.infer<typeof completeProfileSchema>;

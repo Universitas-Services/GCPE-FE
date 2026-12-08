@@ -19,8 +19,8 @@ import { useAuth } from '../context/AuthContext';
 const loginSchema = z.object({
   username: z
     .string()
-    .min(1, { message: 'El correo electrónico es requerido' }),
-  password: z.string().min(1, { message: 'La contraseña es requerida' }),
+    .min(1, { message: 'El correo electrónico es obligatorio' }),
+  password: z.string().min(1, { message: 'La contraseña es obligatoria' }),
 });
 
 type LoginFormValues = z.infer<typeof loginSchema>;

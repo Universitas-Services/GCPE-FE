@@ -36,7 +36,7 @@ export const SessionExpiredModal: React.FC = () => {
         </div>
         <h3 className="text-xl font-bold text-slate-800 mb-2">Error</h3>
         <p className="text-slate-600 mb-6">
-          Su sesión ha expirado, por favor inicie sesión nuevamente.
+          Tu sesión expiró. Inicia sesión de nuevo.
         </p>
         <Button
           onClick={handleAccept}
