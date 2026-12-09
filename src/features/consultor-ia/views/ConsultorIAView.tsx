@@ -38,7 +38,7 @@ export const ConsultorIAView: React.FC = () => {
           </AvatarFallback>
         </Avatar>
         <h2 className="text-xl font-semibold text-gray-800">
-          Consultor IA - Gestión de Contrataciones
+          Consultor IA - Gestión de contrataciones
         </h2>
       </div>
 

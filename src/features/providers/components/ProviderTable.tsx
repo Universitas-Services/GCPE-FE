@@ -87,7 +87,8 @@ export function ProviderTable({ providers, isLoading }: ProviderTableProps) {
         </table>
       </div>
       <div className="px-6 py-4 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
-        Mostrando {providers.length} resultados
+        Mostrando {providers.length}{' '}
+        {providers.length === 1 ? 'resultado' : 'resultados'}
       </div>
     </div>
   );
