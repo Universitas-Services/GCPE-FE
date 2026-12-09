@@ -62,7 +62,37 @@ function ComplianceContent() {
     }
   }, [currentPage]);
 
+  // Los números de página no deben saltarse el paso 1: sus datos (entre
+  // ellos el correo de envío) solo se guardan al enviar ese formulario.
+  const handlePageChange = (page: number) => {
+    if (currentPage === 1 && page > 1) {
+      const formulario = document.getElementById(
+        'compliance-general-data'
+      ) as HTMLFormElement | null;
+      formulario?.requestSubmit();
+      return;
+    }
+    if (page > 1 && !generalData.email) {
+      setCurrentPage(1);
+      return;
+    }
+    setCurrentPage(page);
+  };
+
   const handleGenerateCompliance = async () => {
+    if (!generalData.email) {
+      toast.error('Faltan los datos generales', {
+        description: (
+          <span className="text-slate-800 font-medium">
+            Completa el paso 1 con tu correo electrónico y los datos del
+            expediente antes de generar el reporte.
+          </span>
+        ),
+        position: 'top-center',
+      });
+      setCurrentPage(1);
+      return;
+    }
     setIsSubmitting(true);
     try {
       // El aviso de éxito sale solo cuando el reporte ya se generó y envió.
@@ -194,7 +224,7 @@ function ComplianceContent() {
             <CompliancePagination
               currentPage={currentPage}
               totalPages={totalPages}
-              onPageChange={setCurrentPage}
+              onPageChange={handlePageChange}
               className="mt-0"
             />
           </div>
@@ -203,7 +233,7 @@ function ComplianceContent() {
             <CompliancePagination
               currentPage={currentPage}
               totalPages={totalPages}
-              onPageChange={setCurrentPage}
+              onPageChange={handlePageChange}
               className="mt-0"
             />
           </div>
