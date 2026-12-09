@@ -19,7 +19,7 @@ describe('editProfileSchema', () => {
     const result = editProfileSchema.safeParse({ ...validData, firstName: '' });
     expect(result.success).toBe(false);
     if (!result.success) {
-      expect(result.error.issues[0].message).toBe('El nombre es requerido');
+      expect(result.error.issues[0].message).toBe('El nombre es obligatorio');
     }
   });
 
@@ -27,7 +27,7 @@ describe('editProfileSchema', () => {
     const result = editProfileSchema.safeParse({ ...validData, lastName: '' });
     expect(result.success).toBe(false);
     if (!result.success) {
-      expect(result.error.issues[0].message).toBe('El apellido es requerido');
+      expect(result.error.issues[0].message).toBe('El apellido es obligatorio');
     }
   });
 
@@ -35,7 +35,7 @@ describe('editProfileSchema', () => {
     const result = editProfileSchema.safeParse({ ...validData, phone: '' });
     expect(result.success).toBe(false);
     if (!result.success) {
-      expect(result.error.issues[0].message).toBe('El teléfono es requerido');
+      expect(result.error.issues[0].message).toBe('El teléfono es obligatorio');
     }
   });
 
@@ -47,7 +47,7 @@ describe('editProfileSchema', () => {
     expect(result.success).toBe(false);
     if (!result.success) {
       expect(result.error.issues[0].message).toBe(
-        'La institución es requerida'
+        'La institución es obligatoria'
       );
     }
   });
@@ -56,7 +56,7 @@ describe('editProfileSchema', () => {
     const result = editProfileSchema.safeParse({ ...validData, role: '' });
     expect(result.success).toBe(false);
     if (!result.success) {
-      expect(result.error.issues[0].message).toBe('El cargo es requerido');
+      expect(result.error.issues[0].message).toBe('El cargo es obligatorio');
     }
   });
 

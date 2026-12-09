@@ -3,7 +3,7 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { format } from 'date-fns';
+import { format, endOfDay } from 'date-fns';
 import { useEffect } from 'react';
 
 import { Input } from '@/components/ui/input';
@@ -15,20 +15,26 @@ import { SharedDatePicker } from '@/components/shared/SharedDatePicker';
 
 // 1. Definición del Schema de Validación con Zod
 const formSchema = z.object({
-  email: z.string().email({ message: 'Ingrese un correo electrónico válido.' }),
+  email: z.string().email({ message: 'Escribe un correo electrónico válido.' }),
   entityName: z
     .string()
-    .min(1, { message: 'El nombre de la entidad es requerido.' }),
-  unitName: z.string().min(1, { message: 'La unidad u oficina es requerida.' }),
-  reviewDate: z.date({
-    message: 'La fecha de revisión es obligatoria.',
-  }),
+    .min(1, { message: 'El nombre de la entidad es obligatorio.' }),
+  unitName: z
+    .string()
+    .min(1, { message: 'La unidad u oficina es obligatoria.' }),
+  reviewDate: z
+    .date({
+      message: 'La fecha de revisión es obligatoria.',
+    })
+    .refine((fecha) => fecha <= endOfDay(new Date()), {
+      message: 'La fecha de revisión no puede ser futura.',
+    }),
   reviewerName: z
     .string()
-    .min(1, { message: 'El nombre del evaluador es requerido.' }),
+    .min(1, { message: 'El nombre del evaluador es obligatorio.' }),
   documentCode: z
     .string()
-    .min(1, { message: 'El código del documento es requerido.' }),
+    .min(1, { message: 'El código del documento es obligatorio.' }),
   // Campos opcionales para evitar errores de tipo si el contexto tiene más datos
 });
 
@@ -94,8 +100,8 @@ export function GeneralDataForm() {
             Dirección de correo electrónico
           </Label>
           <p className="form-label-ejemplo mt-1">
-            Correo electronico donde se enviara el documento Compliance. ||
-            Ejemplo: prueba@gmail.com{' '}
+            Correo electrónico donde recibirás el reporte de compliance.
+            Ejemplo: prueba@gmail.com
           </p>
           <Input
             id="email"
@@ -157,6 +163,7 @@ export function GeneralDataForm() {
           <SharedDatePicker
             error={Boolean(errors.reviewDate)}
             value={reviewDate ? format(reviewDate, 'yyyy-MM-dd') : ''}
+            max={format(new Date(), 'yyyy-MM-dd')}
             onChange={(e) => {
               if (e.target.value) {
                 // Ajustamos la fecha para guardarla como Date que Zod espera
@@ -204,7 +211,7 @@ export function GeneralDataForm() {
         {/* Código */}
         <div className="space-y-2">
           <Label htmlFor="documentCode" className="form-label-titulos">
-            Indique la nomenclatura o código asignado al documento revisado
+            Indica la nomenclatura o el código asignado al documento revisado
           </Label>
           <p className="form-label-ejemplo mt-1">Ejemplo: U.L-001</p>
           <Input

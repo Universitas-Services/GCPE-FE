@@ -27,7 +27,9 @@ describe('Manual Feature: manualSchema', () => {
       const result = manualSchema.safeParse(data);
       expect(result.success).toBe(false);
       if (!result.success) {
-        expect(result.error.issues[0].message).toBe('El correo electrónico es requerido');
+        expect(result.error.issues[0].message).toBe(
+          'El correo electrónico es obligatorio'
+        );
       }
     });
 
@@ -42,7 +44,9 @@ describe('Manual Feature: manualSchema', () => {
       const result = manualSchema.safeParse(data);
       expect(result.success).toBe(false);
       if (!result.success) {
-        expect(result.error.issues[0].message).toBe('Debe ser un correo electrónico válido');
+        expect(result.error.issues[0].message).toBe(
+          'Escribe un correo electrónico válido.'
+        );
       }
     });
   });
@@ -60,7 +64,9 @@ describe('Manual Feature: manualSchema', () => {
       const result = manualSchema.safeParse(data);
       expect(result.success).toBe(false);
       if (!result.success) {
-        expect(result.error.issues[0].message).toBe('El nombre de la Institución/Ente/Órgano es requerido');
+        expect(result.error.issues[0].message).toBe(
+          'El nombre de la institución, ente u órgano es obligatorio'
+        );
       }
     });
 
@@ -75,7 +81,9 @@ describe('Manual Feature: manualSchema', () => {
       const result = manualSchema.safeParse(data);
       expect(result.success).toBe(false);
       if (!result.success) {
-        expect(result.error.issues[0].message).toBe('El acrónimo o siglas son requeridos');
+        expect(result.error.issues[0].message).toBe(
+          'Las siglas son obligatorias'
+        );
       }
     });
 
@@ -90,7 +98,9 @@ describe('Manual Feature: manualSchema', () => {
       const result = manualSchema.safeParse(data);
       expect(result.success).toBe(false);
       if (!result.success) {
-        expect(result.error.issues[0].message).toBe('El nombre de la unidad administrativa/financiera es requerido');
+        expect(result.error.issues[0].message).toBe(
+          'El nombre de la unidad administrativa y financiera es obligatorio'
+        );
       }
     });
 
@@ -105,7 +115,9 @@ describe('Manual Feature: manualSchema', () => {
       const result = manualSchema.safeParse(data);
       expect(result.success).toBe(false);
       if (!result.success) {
-        expect(result.error.issues[0].message).toBe('El nombre de la unidad de sistemas/tecnología es requerido');
+        expect(result.error.issues[0].message).toBe(
+          'El nombre de la unidad de sistemas y tecnología es obligatorio'
+        );
       }
     });
   });

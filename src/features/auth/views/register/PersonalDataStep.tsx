@@ -27,8 +27,8 @@ import {
 import { useRouter } from 'next/navigation';
 
 const personalDataSchema = z.object({
-  firstName: z.string().min(2, { message: 'El nombre es requerido' }),
-  lastName: z.string().min(2, { message: 'El apellido es requerido' }),
+  firstName: z.string().min(2, { message: 'El nombre es obligatorio' }),
+  lastName: z.string().min(2, { message: 'El apellido es obligatorio' }),
   phone: z
     .string()
     .min(11, {
@@ -114,7 +114,7 @@ export function PersonalDataStep() {
       if (error instanceof Error) {
         const msgLower = error.message.toLowerCase();
         if (msgLower.includes('email') || msgLower.includes('correo')) {
-          errorMessage = 'El email ya está registrado.';
+          errorMessage = 'El correo electrónico ya está registrado.';
         } else {
           errorMessage = error.message;
         }

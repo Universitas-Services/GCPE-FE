@@ -33,6 +33,7 @@ import {
   userService,
   UserProfileResponse,
 } from '@/features/dashboard/services/user.service';
+import { Copyright } from '@/components/shared/Copyright';
 
 function getInitials(name: string) {
   const parts = name.split(' ').filter(Boolean);
@@ -103,10 +104,10 @@ export function AppSidebar() {
       >
         {!isSidebarCollapsed && (
           <Image
-            src="/logo-con-letra.png"
-            alt="Universitas Logo"
-            width={170}
-            height={50}
+            src="/img_app/contratarve-express-horizontal.svg"
+            alt="ContratarVE Express"
+            width={196}
+            height={30}
             className="object-contain"
             priority
           />
@@ -244,12 +245,7 @@ export function AppSidebar() {
         {/* Copyright */}
         {!isSidebarCollapsed && (
           <div className="pt-4 text-center">
-            <p
-              className="text-[7px] font-bold text-[#727272] leading-tight"
-              style={{ fontFamily: 'Inter, sans-serif' }}
-            >
-              Copyright © 2026 Universitas Services | GESTOR CONTRATACIONES
-            </p>
+            <Copyright />
           </div>
         )}
       </SidebarFooter>

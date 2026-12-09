@@ -62,59 +62,42 @@ function ComplianceContent() {
     }
   }, [currentPage]);
 
-  const handleGenerateCompliance = () => {
+  const handleGenerateCompliance = async () => {
     setIsSubmitting(true);
-
-    // 1. Mostrar toast inicial de procesamiento y navegación al inicio
-    toast.success('¡Reporte generado!', {
-      description: (
-        <span className="text-slate-800 font-medium">
-          Tu reporte de compliance se ha generado y enviado a tu correo
-          electrónico indicado de forma exitosa. Serás redireccionado a la
-          página de inicio en 4 segundos.
-        </span>
-      ),
-      position: 'top-center',
-      duration: 4000,
-    });
-
-    // 2. Redireccionar al inicio tras 4 segundos
-    setTimeout(() => {
-      router.push('/inicio');
-    }, 4000);
-
-    // 3. Ejecutar envío de formulario en background
-    complianceService
-      .submitComplianceForm(generalData, complianceAnswers)
-      .then((response) => {
-        console.log('Respuesta del servidor al crear documento:', response);
-        toast.success('¡Reporte compliance enviado exitosamente!', {
-          description: (
-            <span className="text-slate-800 font-medium">
-              La generacion de su reporte ha culminado exitosamente por favor
-              revise el correo electrónico.
-            </span>
-          ),
-          position: 'top-center',
-          duration: 6000,
-        });
-      })
-      .catch((error) => {
-        console.error('Error al generar compliance:', error);
-        toast.error('Ocurrió un error', {
-          description: (
-            <span className="text-slate-800 font-medium">
-              {error instanceof Error
-                ? error.message
-                : 'No se pudo generar el reporte. Inténtelo más tarde.'}
-            </span>
-          ),
-          position: 'top-center',
-        });
-      })
-      .finally(() => {
-        setIsSubmitting(false);
+    try {
+      // El aviso de éxito sale solo cuando el reporte ya se generó y envió.
+      await complianceService.submitComplianceForm(
+        generalData,
+        complianceAnswers
+      );
+      toast.success('¡Reporte enviado!', {
+        description: (
+          <span className="text-slate-800 font-medium">
+            Tu reporte de compliance se ha generado y enviado a tu correo
+            electrónico de forma exitosa. Serás redirigido a la página de
+            inicio.
+          </span>
+        ),
+        position: 'top-center',
+        duration: 4000,
       });
+      setTimeout(() => {
+        router.push('/inicio');
+      }, 4000);
+    } catch (error) {
+      console.error('Error al generar compliance:', error);
+      toast.error('Ocurrió un error', {
+        description: (
+          <span className="text-slate-800 font-medium">
+            {error instanceof Error
+              ? error.message
+              : 'No pudimos generar tu reporte. Inténtalo más tarde.'}
+          </span>
+        ),
+        position: 'top-center',
+      });
+      setIsSubmitting(false);
+    }
   };
 
   const stepInfo: Record<number, { title: string; description: string }> = {
@@ -148,9 +131,9 @@ function ComplianceContent() {
         'Objetivo: Asegurar que el expediente físico cumple con las normas de control interno (SUNAI) y archivo.',
     },
     7: {
-      title: 'Avanzadas y reporte final',
+      title: 'Reporte final',
       description:
-        'Objetivo: Ofrecer un análisis profundo (PRO) y finalizar el flujo de trabajo.',
+        'Responde la última pregunta y genera tu reporte de compliance. Lo recibirás en tu correo electrónico.',
     },
   };
 

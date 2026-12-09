@@ -19,9 +19,9 @@ const roboto = Roboto({
 export const metadata: Metadata = {
   title: {
     // El %s será reemplazado por el título de cada módulo/página
-    template: '%s | GCPE Universitas',
+    template: '%s | ContratarVE Express',
     // default se usa si una página no define su propio título
-    default: 'Inicio | GCPE Universitas',
+    default: 'Inicio | ContratarVE Express',
   },
   description: 'Sistema de Gestión de Contrataciones Públicas Estatales',
 };

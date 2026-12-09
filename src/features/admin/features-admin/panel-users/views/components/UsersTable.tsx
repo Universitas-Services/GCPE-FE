@@ -75,7 +75,9 @@ export function UsersTable({
             <TableHead className="font-semibold text-gray-700">
               Nombre y Apellido
             </TableHead>
-            <TableHead className="font-semibold text-gray-700">Email</TableHead>
+            <TableHead className="font-semibold text-gray-700">
+              Correo electrónico
+            </TableHead>
             <TableHead className="font-semibold text-gray-700 hidden md:table-cell">
               Teléfono
             </TableHead>

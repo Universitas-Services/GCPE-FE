@@ -14,6 +14,7 @@ import { ProviderFormData } from '../types/provider.types';
 import { useRouter } from 'next/navigation';
 import { ProviderSuccessModal } from './ProviderSuccessModal';
 import { ProviderErrorModal } from './ProviderErrorModal';
+import { normalizarMonto } from '../lib/monto';
 
 export const ProviderRegistrationWizard: React.FC = () => {
   const {
@@ -45,7 +46,10 @@ export const ProviderRegistrationWizard: React.FC = () => {
   const handleSubmit = async () => {
     setIsSubmitting(true);
     try {
-      const submitData = { ...formData };
+      const submitData = {
+        ...formData,
+        patrimonio_reportado: normalizarMonto(formData.patrimonio_reportado),
+      };
       delete submitData.estadoId;
       delete submitData.municipioId;
       delete submitData.parroquiaId;
@@ -72,13 +76,13 @@ export const ProviderRegistrationWizard: React.FC = () => {
       const errorMsg =
         error?.message ||
         error?.detail ||
-        'Error al registrar el proveedor. Por favor intente nuevamente.';
+        'No pudimos registrar el proveedor. Inténtalo de nuevo.';
 
       setErrorTitle('Error');
       setErrorMessage(
         typeof errorMsg === 'string'
           ? errorMsg
-          : 'Error al registrar el proveedor. Por favor intente nuevamente.'
+          : 'No pudimos registrar el proveedor. Inténtalo de nuevo.'
       );
       setShowErrorModal(true);
     } finally {
@@ -109,11 +113,13 @@ export const ProviderRegistrationWizard: React.FC = () => {
   const stepInfo = {
     1: {
       title: 'Datos de identificación del proveedor',
-      description: 'Datos de identificación del proveedor',
+      description:
+        'Llena el siguiente formulario para registrar un nuevo proveedor.',
     },
     2: {
       title: 'Requisitos legales',
-      description: 'Documentación obligatoria para el registro en el sistema.',
+      description:
+        'Documentación obligatoria para el registro en ContratarVE Express.',
     },
     3: {
       title: 'Capacidad técnica y financiera',

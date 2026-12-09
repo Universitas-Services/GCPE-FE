@@ -19,7 +19,81 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
+  SelectGroup,
+  SelectLabel,
 } from '@/components/ui/select';
+
+const CODIGOS_CELULAR = ['0412', '0414', '0416', '0422', '0424', '0426'];
+
+// Códigos de área de teléfono fijo de Venezuela.
+const CODIGOS_FIJO = [
+  '0212',
+  '0234',
+  '0235',
+  '0238',
+  '0239',
+  '0240',
+  '0241',
+  '0242',
+  '0243',
+  '0244',
+  '0245',
+  '0246',
+  '0247',
+  '0248',
+  '0249',
+  '0251',
+  '0252',
+  '0253',
+  '0254',
+  '0255',
+  '0256',
+  '0257',
+  '0258',
+  '0259',
+  '0261',
+  '0262',
+  '0263',
+  '0264',
+  '0265',
+  '0266',
+  '0267',
+  '0268',
+  '0269',
+  '0271',
+  '0272',
+  '0273',
+  '0274',
+  '0275',
+  '0276',
+  '0277',
+  '0278',
+  '0279',
+  '0281',
+  '0282',
+  '0283',
+  '0284',
+  '0285',
+  '0286',
+  '0287',
+  '0288',
+  '0289',
+  '0291',
+  '0292',
+  '0293',
+  '0294',
+  '0295',
+];
+
+const CODIGOS_TELEFONO = [...CODIGOS_CELULAR, ...CODIGOS_FIJO];
+
+const FORMAS_JURIDICAS = [
+  'Compañía anónima (C.A.)',
+  'Asociación civil',
+  'Sociedad de responsabilidad limitada (S.R.L.)',
+  'Fundación',
+  'Cooperativa',
+];
 
 export const Step1Identification: React.FC = () => {
   const { formData, updateFormData, errors } = useProviderForm();
@@ -230,7 +304,7 @@ export const Step1Identification: React.FC = () => {
             Nombre de la empresa o razón social
           </label>
           <p className="form-label-ejemplo mb-2 mt-1">
-            Ejemplo: Industrias Carabobo C.A
+            Ejemplo: Industrias Carabobo, C.A.
           </p>
           <Input
             type="text"
@@ -255,29 +329,37 @@ export const Step1Identification: React.FC = () => {
           <div className="flex gap-2">
             <Select
               value={
-                ['0412', '0422', '0414', '0424', '0416', '0426'].includes(
-                  currentOperator
-                )
+                CODIGOS_TELEFONO.includes(currentOperator)
                   ? currentOperator
                   : undefined
               }
               onValueChange={handlePhoneOperatorChange}
             >
               <SelectTrigger
-                className={`w-24 h-10 ${errors.telefono_proveedor ? 'border-red-500' : ''}`}
+                className={`w-28 shrink-0 h-10 ${errors.telefono_proveedor ? 'border-red-500' : ''}`}
               >
-                <SelectValue placeholder="Cod" />
+                <SelectValue placeholder="Código" />
               </SelectTrigger>
               <SelectContent
                 position="popper"
-                className="min-w-0 w-[var(--radix-select-trigger-width)]"
+                className="min-w-0 max-h-64 w-[var(--radix-select-trigger-width)]"
               >
-                <SelectItem value="0412">0412</SelectItem>
-                <SelectItem value="0422">0422</SelectItem>
-                <SelectItem value="0414">0414</SelectItem>
-                <SelectItem value="0424">0424</SelectItem>
-                <SelectItem value="0416">0416</SelectItem>
-                <SelectItem value="0426">0426</SelectItem>
+                <SelectGroup>
+                  <SelectLabel>Celular</SelectLabel>
+                  {CODIGOS_CELULAR.map((codigo) => (
+                    <SelectItem key={codigo} value={codigo}>
+                      {codigo}
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
+                <SelectGroup>
+                  <SelectLabel>Fijo</SelectLabel>
+                  {CODIGOS_FIJO.map((codigo) => (
+                    <SelectItem key={codigo} value={codigo}>
+                      {codigo}
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
               </SelectContent>
             </Select>
             <Input
@@ -335,10 +417,10 @@ export const Step1Identification: React.FC = () => {
         {/* Nombre Rep Legal */}
         <div>
           <label className="block form-label-titulos mb-1">
-            Nombre del Representante Legal
+            Nombre del representante legal
           </label>
           <p className="form-label-ejemplo mb-2 mt-1">
-            Ejemplo: José Ramiréz González Pérez
+            Ejemplo: José Ramírez González Pérez
           </p>
           <Input
             type="text"
@@ -378,8 +460,8 @@ export const Step1Identification: React.FC = () => {
               <SelectValue placeholder="Selecciona" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="Natural">Persona Natural</SelectItem>
-              <SelectItem value="Juridica">Persona Jurídica</SelectItem>
+              <SelectItem value="Natural">Persona natural</SelectItem>
+              <SelectItem value="Juridica">Persona jurídica</SelectItem>
             </SelectContent>
           </Select>
           {errors.tipo_persona && (
@@ -390,7 +472,7 @@ export const Step1Identification: React.FC = () => {
         {/* Cédula Rep Legal */}
         <div>
           <label className="block form-label-titulos mb-1">
-            Cédula del Representante Legal
+            Cédula del representante legal
           </label>
           <p className="form-label-ejemplo mb-2 mt-1">Ejemplo: 12.345.678</p>
           <div className="flex gap-2">
@@ -447,16 +529,11 @@ export const Step1Identification: React.FC = () => {
               <SelectValue placeholder="Selecciona" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="Compañía Anónima (C.A)">
-                Compañía Anónima (C.A)
-              </SelectItem>
-              <SelectItem value="Asociación Civil">Asociación Civil</SelectItem>
-              <SelectItem value="S.R.L.">
-                Sociedades de Responsabilidad Limitada (S.R.L.)
-              </SelectItem>
-              <SelectItem value="Fundaciones">Fundaciones</SelectItem>
-              <SelectItem value="Cooperativas">Cooperativas</SelectItem>
-              <SelectItem value="Pymes">Pymes</SelectItem>
+              {FORMAS_JURIDICAS.map((forma) => (
+                <SelectItem key={forma} value={forma}>
+                  {forma}
+                </SelectItem>
+              ))}
             </SelectContent>
           </Select>
         </div>

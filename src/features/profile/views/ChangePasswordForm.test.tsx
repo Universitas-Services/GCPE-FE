@@ -38,10 +38,14 @@ describe('ChangePasswordForm Integration', () => {
 
   it('debe rendear todos los campos vacíos', () => {
     render(<ChangePasswordForm />);
-    expect(screen.getByLabelText(/Contraseña anterior/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/Contraseña actual/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/^Nueva contraseña/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/Confirmar nueva contraseña/i)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Cambiar contraseña/i })).toBeInTheDocument();
+    expect(
+      screen.getByLabelText(/Confirmar nueva contraseña/i)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: /Cambiar contraseña/i })
+    ).toBeInTheDocument();
   });
 
   it('debe impedir envío en blanco o passwords que no matchean', async () => {
@@ -49,16 +53,20 @@ describe('ChangePasswordForm Integration', () => {
     render(<ChangePasswordForm />);
 
     // Rellenamos solo la actual, para disparar las demas
-    await user.type(screen.getByLabelText(/Contraseña anterior/i), 'actual123');
+    await user.type(screen.getByLabelText(/Contraseña actual/i), 'actual123');
     // Rellenar las nuevas sin que coincidan
     await user.type(screen.getByLabelText(/^Nueva contraseña/i), 'nuevo12345');
     await user.type(screen.getByLabelText(/Confirmar nueva/i), 'diferente');
 
-    const submitBtn = screen.getByRole('button', { name: /Cambiar contraseña/i });
+    const submitBtn = screen.getByRole('button', {
+      name: /Cambiar contraseña/i,
+    });
     await user.click(submitBtn);
 
     // Assert custom Zod refinement (Las contraseñas no coinciden)
-    expect(await screen.findByText('Las contraseñas no coinciden')).toBeInTheDocument();
+    expect(
+      await screen.findByText('Las contraseñas no coinciden')
+    ).toBeInTheDocument();
 
     expect(changePasswordService.changePassword).not.toHaveBeenCalled();
     expect(Swal.fire).not.toHaveBeenCalled();
@@ -68,14 +76,20 @@ describe('ChangePasswordForm Integration', () => {
     const user = userEvent.setup();
     render(<ChangePasswordForm />);
 
-    await user.type(screen.getByLabelText(/Contraseña anterior/i), 'oldPass2025');
+    await user.type(screen.getByLabelText(/Contraseña actual/i), 'oldPass2025');
     await user.type(screen.getByLabelText(/^Nueva contraseña/i), 'newPass2025');
     await user.type(screen.getByLabelText(/Confirmar nueva/i), 'newPass2025');
 
     // Servicio simulato
-    (changePasswordService.changePassword as unknown as ReturnType<typeof vi.fn>).mockResolvedValueOnce(true);
+    (
+      changePasswordService.changePassword as unknown as ReturnType<
+        typeof vi.fn
+      >
+    ).mockResolvedValueOnce(true);
 
-    const submitBtn = screen.getByRole('button', { name: /Cambiar contraseña/i });
+    const submitBtn = screen.getByRole('button', {
+      name: /Cambiar contraseña/i,
+    });
     await user.click(submitBtn);
 
     await waitFor(() => {
@@ -90,7 +104,7 @@ describe('ChangePasswordForm Integration', () => {
     expect(Swal.fire).toHaveBeenCalledWith(
       expect.objectContaining({
         title: '¡Éxito!',
-        icon: 'success'
+        icon: 'success',
       })
     );
 
@@ -101,30 +115,38 @@ describe('ChangePasswordForm Integration', () => {
     const user = userEvent.setup();
     render(<ChangePasswordForm />);
 
-    await user.type(screen.getByLabelText(/Contraseña anterior/i), 'old');
+    await user.type(screen.getByLabelText(/Contraseña actual/i), 'old');
     await user.type(screen.getByLabelText(/^Nueva contraseña/i), 'nuewowewewo');
     await user.type(screen.getByLabelText(/Confirmar nueva/i), 'nuewowewewo');
 
     // Simular caida API dictada en el backend
-    (changePasswordService.changePassword as unknown as ReturnType<typeof vi.fn>).mockRejectedValueOnce(
-      new Error('La contraseña vieja no es correcta')
-    );
+    (
+      changePasswordService.changePassword as unknown as ReturnType<
+        typeof vi.fn
+      >
+    ).mockRejectedValueOnce(new Error('La contraseña vieja no es correcta'));
 
-    const submitBtn = screen.getByRole('button', { name: /Cambiar contraseña/i });
+    const submitBtn = screen.getByRole('button', {
+      name: /Cambiar contraseña/i,
+    });
     await user.click(submitBtn);
 
     // Verifica la llamada
-    await waitFor(() => expect(changePasswordService.changePassword).toHaveBeenCalled());
+    await waitFor(() =>
+      expect(changePasswordService.changePassword).toHaveBeenCalled()
+    );
 
     // Verifica que Swal disparó la alerta general
     expect(Swal.fire).toHaveBeenCalledWith(
       expect.objectContaining({
         title: 'Error',
-        icon: 'error'
+        icon: 'error',
       })
     );
 
     // Verifica que el error provisto se pintó en el alert rojo
-    expect(await screen.findByText(/La contraseña vieja no es correcta/i)).toBeInTheDocument();
+    expect(
+      await screen.findByText(/La contraseña vieja no es correcta/i)
+    ).toBeInTheDocument();
   });
 });

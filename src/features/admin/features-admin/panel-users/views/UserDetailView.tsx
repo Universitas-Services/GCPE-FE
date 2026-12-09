@@ -936,7 +936,7 @@ export function UserDetailView({ userId }: UserDetailViewProps) {
                               </p>
                               <p className="flex items-center gap-2">
                                 <BadgeDollarSign className="w-4 h-4 text-[#0091be]" />
-                                Patrimonio: Bs. {p.patrimonio_reportado}
+                                Patrimonio: US$ {p.patrimonio_reportado}
                               </p>
                               <p className="text-xs text-gray-500 pl-6">
                                 Nivel Contratación: {p.nivel_contratacion}

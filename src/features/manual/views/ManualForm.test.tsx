@@ -49,14 +49,12 @@ describe('ManualForm Integration Tests', () => {
   it('debe rendear todos los campos del formulario', () => {
     render(<ManualForm />);
     expect(
-      screen.getByLabelText(/1\. Indique correo electrónico/i)
+      screen.getByLabelText(/1\. Indica el correo electrónico/i)
     ).toBeInTheDocument();
     expect(
-      screen.getByLabelText(/2\. Indique el Nombre de la Institución/i)
+      screen.getByLabelText(/2\. Indica el nombre de la institución/i)
     ).toBeInTheDocument();
-    expect(
-      screen.getByLabelText(/3\. Indique el Acrónimo y\/o siglas/i)
-    ).toBeInTheDocument();
+    expect(screen.getByLabelText(/3\. Indica las siglas/i)).toBeInTheDocument();
   });
 
   it('debe validar cuando los campos se envían vacíos', async () => {
@@ -69,15 +67,15 @@ describe('ManualForm Integration Tests', () => {
 
     // Zod disparará mensajes de error para cada campo vacío requerido
     expect(
-      await screen.findByText('El correo electrónico es requerido')
+      await screen.findByText('El correo electrónico es obligatorio')
     ).toBeInTheDocument();
     expect(
       await screen.findByText(
-        'El nombre de la Institución/Ente/Órgano es requerido'
+        'El nombre de la institución, ente u órgano es obligatorio'
       )
     ).toBeInTheDocument();
     expect(
-      await screen.findByText('El acrónimo o siglas son requeridos')
+      await screen.findByText('Las siglas son obligatorias')
     ).toBeInTheDocument();
 
     expect(manualService.createManual).not.toHaveBeenCalled();
@@ -96,13 +94,13 @@ describe('ManualForm Integration Tests', () => {
       screen.getByLabelText(/Nombre de la Institución/i),
       'Ministerio X'
     );
-    await user.type(screen.getByLabelText(/Acrónimo/i), 'MX');
+    await user.type(screen.getByLabelText(/siglas de la institución/i), 'MX');
     await user.type(
       screen.getByLabelText(/Administrativa y Financiera/i),
       'Directorado'
     );
     await user.type(
-      screen.getByLabelText(/Sistema y Tecnología/i),
+      screen.getByLabelText(/sistemas y tecnología/i),
       'Sistemas Dir'
     );
 
@@ -153,9 +151,9 @@ describe('ManualForm Integration Tests', () => {
       screen.getByLabelText(/Nombre de la Institución/i),
       'Ministerio Y'
     );
-    await user.type(screen.getByLabelText(/Acrónimo/i), 'MY');
+    await user.type(screen.getByLabelText(/siglas de la institución/i), 'MY');
     await user.type(screen.getByLabelText(/Administrativa y Financiera/i), 'A');
-    await user.type(screen.getByLabelText(/Sistema y Tecnología/i), 'B');
+    await user.type(screen.getByLabelText(/sistemas y tecnología/i), 'B');
 
     // Mockeamos la caída del servicio
     (

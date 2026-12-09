@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { IoLogoWhatsapp } from 'react-icons/io5';
 import { cn } from '@/lib/utils';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
+import { CONTRATARVE_PRO_WHATSAPP_URL } from '@/lib/contratarve';
 
 interface Message {
   text: string;
@@ -28,13 +29,16 @@ export const ConsultorIAView: React.FC = () => {
     <div className="flex flex-col h-[calc(100vh-12rem)] w-full max-w-4xl mx-auto bg-slate-50 border rounded-lg shadow-xl">
       <div className="flex items-center p-4 border-b bg-white rounded-t-lg">
         <Avatar className="h-10 w-10 mr-4">
-          <AvatarImage src="/logo.png" alt="ConsultorIA" />
+          <AvatarImage
+            src="/img_app/contratarve-express-simbolo.svg"
+            alt="ConsultorIA"
+          />
           <AvatarFallback className="bg-[#005282] text-white">
             IA
           </AvatarFallback>
         </Avatar>
         <h2 className="text-xl font-semibold text-gray-800">
-          Consultor IA - Gestión de Contrataciones
+          Consultor IA - Gestión de contrataciones
         </h2>
       </div>
 
@@ -49,7 +53,10 @@ export const ConsultorIAView: React.FC = () => {
           >
             {!msg.isUser && (
               <Avatar className="h-8 w-8">
-                <AvatarImage src="/logo.png" alt="ConsultorIA" />
+                <AvatarImage
+                  src="/img_app/contratarve-express-simbolo.svg"
+                  alt="ConsultorIA"
+                />
                 <AvatarFallback className="bg-[#005282] text-white">
                   IA
                 </AvatarFallback>
@@ -76,12 +83,12 @@ export const ConsultorIAView: React.FC = () => {
           className="w-full h-12 bg-[#0097b2] hover:bg-[#008299] text-white font-semibold"
         >
           <a
-            href="https://universitas.myflodesk.com/ae-pro"
+            href={CONTRATARVE_PRO_WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
           >
             <IoLogoWhatsapp className="mr-2 h-6 w-6" />
-            Activa el Consultor IA con la versión PRO
+            Activa el Consultor IA con ContratarVE Pro
           </a>
         </Button>
       </div>

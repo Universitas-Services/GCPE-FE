@@ -58,6 +58,9 @@ import {
   PencilSquareIcon,
   InformationCircleIcon,
 } from '@heroicons/react/24/outline';
+import { Copyright } from '@/components/shared/Copyright';
+import { CONTRATARVE_PRO_WHATSAPP_URL } from '@/lib/contratarve';
+import { ProBadge } from '@/components/shared/ProBadge';
 
 const ICON_STYLE = { width: '18px', height: '18px' };
 
@@ -150,10 +153,16 @@ function UserNav() {
         </div>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>
-          <Link href="/pro">Actualizar a cuenta pro</Link>
+          <a
+            href={CONTRATARVE_PRO_WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Actualizar a ContratarVE Pro
+          </a>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
-          <Link href="/profile">Gestión de perfil</Link>
+          <Link href="/perfil">Gestión de perfil</Link>
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem
@@ -249,7 +258,7 @@ export function Sidebar({ className }: SidebarProps) {
           ],
         },
         {
-          label: 'Elaboración de Expediente de selección de Contratista',
+          label: 'Elaboración de expediente de selección de contratista',
           icon: PencilSquareIcon,
           href: '/elaboracion',
           active: pathname.startsWith('/elaboracion'),
@@ -257,7 +266,7 @@ export function Sidebar({ className }: SidebarProps) {
           onClick: () => setIsProModalOpen(true),
         },
         {
-          label: 'Compliance de Expediente de selección de Contratista',
+          label: 'Compliance de expediente de selección de contratista',
           icon: IoDocumentTextOutline,
           href: '/compliance',
           active: pathname.startsWith('/compliance'),
@@ -274,10 +283,10 @@ export function Sidebar({ className }: SidebarProps) {
           active: pathname.startsWith('/consultor-ia'),
         },
         {
-          label: 'Conócenos',
+          label: 'Formación',
           icon: IoEarthOutline,
-          href: '/conocenos',
-          active: pathname.startsWith('/conocenos'),
+          href: '/formacion',
+          active: pathname.startsWith('/formacion'),
         },
         {
           label: 'Repositorio legal',
@@ -361,9 +370,12 @@ export function Sidebar({ className }: SidebarProps) {
                       )}
                     />
                     {(!isSidebarCollapsed || isMobile) && (
-                      <span className="whitespace-normal leading-tight text-left break-words flex-1 text-[13.5px]">
-                        {route.label}
-                      </span>
+                      <>
+                        <span className="whitespace-normal leading-tight text-left break-words flex-1 text-[13.5px]">
+                          {route.label}
+                        </span>
+                        <ProBadge className="ml-2" />
+                      </>
                     )}
                   </>
                 ) : (
@@ -524,10 +536,10 @@ export function Sidebar({ className }: SidebarProps) {
             {!isSidebarCollapsed && (
               <div className="flex-1 flex justify-center pr-8">
                 <Image
-                  src="/logo-con-letra.png"
-                  alt="Universitas Logo"
-                  width={170}
-                  height={50}
+                  src="/img_app/contratarve-express-horizontal.svg"
+                  alt="ContratarVE Express"
+                  width={196}
+                  height={30}
                   className="object-contain"
                   priority
                 />
@@ -554,12 +566,7 @@ export function Sidebar({ className }: SidebarProps) {
           {/* Copyright - visible solo cuando NO está colapsado */}
           {!isSidebarCollapsed && (
             <div className="px-3 pb-4 text-center">
-              <p
-                className="text-[7px] font-bold text-[#727272] leading-tight"
-                style={{ fontFamily: 'Inter, sans-serif' }}
-              >
-                Copyright © 2026 Universitas Services | GESTOR CONTRATACIONES
-              </p>
+              <Copyright />
             </div>
           )}
         </div>
@@ -592,13 +599,13 @@ export function MobileSidebar() {
       title: 'Menú principal',
       items: [
         {
-          label: 'Dashboard',
+          label: 'Inicio',
           icon: IoIosJournal,
           href: '/inicio',
           active: pathname === '/inicio',
         },
         {
-          label: 'Manual',
+          label: 'Manual de procedimientos',
           icon: BookOpenIcon,
           href: '/manual',
           active: pathname.startsWith('/manual'),
@@ -611,19 +618,19 @@ export function MobileSidebar() {
           hasDropdown: true,
           children: [
             {
-              label: 'Registro',
+              label: 'Registrar nuevo proveedor',
               href: '/proveedores/registro',
               active: pathname === '/proveedores/registro',
             },
             {
-              label: 'Listar proveedores',
+              label: 'Ver proveedores registrados',
               href: '/proveedores/lista',
               active: pathname === '/proveedores/lista',
             },
           ],
         },
         {
-          label: 'Elaboración de Expediente de selección de Contratista',
+          label: 'Elaboración de expediente de selección de contratista',
           icon: PencilSquareIcon,
           href: '/elaboracion',
           active: pathname.startsWith('/elaboracion'),
@@ -631,7 +638,7 @@ export function MobileSidebar() {
           onClick: () => setIsProModalOpen(true),
         },
         {
-          label: 'Compliance de Expediente de selección de Contratista',
+          label: 'Compliance de expediente de selección de contratista',
           icon: IoDocumentTextOutline,
           href: '/compliance',
           active: pathname.startsWith('/compliance'),
@@ -648,10 +655,10 @@ export function MobileSidebar() {
           active: pathname.startsWith('/consultor-ia'),
         },
         {
-          label: 'Conocenos',
+          label: 'Formación',
           icon: IoEarthOutline,
-          href: '/conocenos',
-          active: pathname.startsWith('/conocenos'),
+          href: '/formacion',
+          active: pathname.startsWith('/formacion'),
         },
         {
           label: 'Repositorio legal',
@@ -690,15 +697,12 @@ export function MobileSidebar() {
             <div className="space-y-4 py-4 h-full flex flex-col">
               <div className="px-4 py-2 flex items-center gap-2 mb-6">
                 <Image
-                  src="/logo.png"
-                  alt="Logo"
-                  width={40}
-                  height={40}
+                  src="/img_app/contratarve-express-horizontal.svg"
+                  alt="ContratarVE Express"
+                  width={196}
+                  height={30}
                   className="object-contain"
                 />
-                <h2 className="text-xl font-bold text-[#0b1e4c]">
-                  Universitas
-                </h2>
               </div>
 
               <div className="flex-1 px-4 w-full h-[calc(100vh-160px)] overflow-y-auto [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-gray-200 [&::-webkit-scrollbar-thumb]:rounded-full hover:[&::-webkit-scrollbar-thumb]:bg-gray-300">
@@ -753,6 +757,7 @@ export function MobileSidebar() {
                                   <span className="whitespace-normal leading-tight text-left break-words flex-1 text-[13.5px]">
                                     {route.label}
                                   </span>
+                                  <ProBadge className="ml-2" />
                                 </>
                               ) : (
                                 <>
@@ -811,12 +816,7 @@ export function MobileSidebar() {
                 <UserNav />
               </div>
               <div className="px-4 pb-4 text-center">
-                <p
-                  className="text-[7px] font-bold text-[#727272] leading-tight"
-                  style={{ fontFamily: 'Inter, sans-serif' }}
-                >
-                  Copyright © 2026 Universitas Services | GESTOR CONTRATACIONES
-                </p>
+                <Copyright />
               </div>
             </div>
           </SheetContent>

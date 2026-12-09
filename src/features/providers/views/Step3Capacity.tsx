@@ -4,6 +4,19 @@ import { SharedDatePicker } from '@/components/shared/SharedDatePicker';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 
+// La API espera «Servicio» y «ALTA/MEDIA/BAJA»; aquí solo cambia lo que se ve.
+const AREAS = [
+  { value: 'Bienes', label: 'Bienes' },
+  { value: 'Obras', label: 'Obras' },
+  { value: 'Servicio', label: 'Servicios' },
+];
+
+const NIVELES = [
+  { value: 'ALTA', label: 'Alto' },
+  { value: 'MEDIA', label: 'Medio' },
+  { value: 'BAJA', label: 'Bajo' },
+];
+
 export const Step3Capacity: React.FC = () => {
   const { formData, updateFormData, errors } = useProviderForm();
 
@@ -47,7 +60,7 @@ export const Step3Capacity: React.FC = () => {
             className={`w-full h-10 ${
               errors.actividad_comercial_principal ? 'border-red-500' : ''
             }`}
-            placeholder="Ingrese su actividad comercial principal"
+            placeholder="Escribe la actividad comercial principal del proveedor"
           />
           {errors.actividad_comercial_principal && (
             <p className="text-red-500 text-sm mt-1">
@@ -63,19 +76,19 @@ export const Step3Capacity: React.FC = () => {
               Área de especialidad
             </label>
             <div className="flex space-x-2">
-              {['Bienes', 'Obras', 'Servicio'].map((type) => (
+              {AREAS.map(({ value, label }) => (
                 <Button
-                  key={type}
+                  key={value}
                   type="button"
                   variant="outline"
-                  onClick={() => updateFormData({ area_especialidad: type })}
+                  onClick={() => updateFormData({ area_especialidad: value })}
                   className={`form-label-buttons px-4 py-2 text-sm font-medium ${
-                    formData.area_especialidad === type
+                    formData.area_especialidad === value
                       ? 'btn-option-selected'
                       : 'btn-option-unselected'
                   }`}
                 >
-                  {type}
+                  {label}
                 </Button>
               ))}
             </div>
@@ -92,19 +105,19 @@ export const Step3Capacity: React.FC = () => {
               Nivel de contratación
             </label>
             <div className="flex space-x-2">
-              {['ALTA', 'MEDIA', 'BAJA'].map((level) => (
+              {NIVELES.map(({ value, label }) => (
                 <Button
-                  key={level}
+                  key={value}
                   type="button"
                   variant="outline"
-                  onClick={() => updateFormData({ nivel_contratacion: level })}
+                  onClick={() => updateFormData({ nivel_contratacion: value })}
                   className={`form-label-buttons px-4 py-2 text-sm font-medium ${
-                    formData.nivel_contratacion === level
+                    formData.nivel_contratacion === value
                       ? 'btn-option-selected'
                       : 'btn-option-unselected'
                   }`}
                 >
-                  {level}
+                  {label}
                 </Button>
               ))}
             </div>
@@ -158,9 +171,9 @@ export const Step3Capacity: React.FC = () => {
           {/* Patrimonio Neto Reportado */}
           <div className="md:col-span-2">
             <label className="block form-label-titulos mb-1">
-              Patrimonio neto reportado
+              Patrimonio neto reportado (en dólares)
             </label>
-            <p className="form-label-ejemplo mb-2 mt-1">Ejemplo: 0.00</p>
+            <p className="form-label-ejemplo mb-2 mt-1">Ejemplo: 0,00</p>
             <Input
               type="text"
               name="patrimonio_reportado"

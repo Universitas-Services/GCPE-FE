@@ -6,7 +6,7 @@ import { ComplianceQuestionItem } from './ComplianceQuestionItem';
 const ADVANCED_REPORT_QUESTION = {
   id: 25,
   question:
-    '¿Desea realizar una revisión detallada de fondo a cada acto administrativo contenido en el expediente para detectar desviaciones legales específicas?',
+    '¿Quieres una revisión detallada de fondo de cada acto administrativo del expediente para detectar desviaciones legales específicas?',
 };
 
 export function AdvancedReportForm() {

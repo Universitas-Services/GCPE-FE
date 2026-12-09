@@ -1,7 +1,13 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async redirects() {
+    return [
+      // «Conócenos» pasó a llamarse «Formación».
+      { source: '/conocenos', destination: '/formacion', permanent: true },
+      { source: '/profile', destination: '/perfil', permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;

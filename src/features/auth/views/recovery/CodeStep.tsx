@@ -13,7 +13,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 
 const codeSchema = z.object({
-  code: z.string().min(1, { message: 'El código es requerido' }),
+  code: z.string().min(1, { message: 'El código es obligatorio' }),
 });
 
 type CodeFormValues = z.infer<typeof codeSchema>;

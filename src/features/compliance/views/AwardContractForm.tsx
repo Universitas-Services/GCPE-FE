@@ -30,7 +30,7 @@ const AWARD_CONTRACT_QUESTIONS = [
   {
     id: 19,
     question:
-      '¿El expediente de contrataciones incluyó el Contrato, orden de compra u orden de servicio?',
+      '¿El expediente de contrataciones incluyó el contrato, orden de compra u orden de servicio?',
     citation:
       'Artículos 6.32, 19, 20 LCP; 32.12, 132 RLCP; 31, 32 LOPA; 6 LCC; 38.5.91.1.9.29 LOCGR; 34 (2) NORMAS DE CONTROL INTERNO SUNAI.',
   },

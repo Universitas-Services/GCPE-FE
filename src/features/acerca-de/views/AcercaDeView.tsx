@@ -1,5 +1,8 @@
 import React from 'react';
 import Image from 'next/image';
+import { IoLogoWhatsapp } from 'react-icons/io5';
+import { Button } from '@/components/ui/button';
+import { CONTRATARVE_PRO_WHATSAPP_URL } from '@/lib/contratarve';
 
 export function AcercaDeView() {
   return (
@@ -9,8 +12,8 @@ export function AcercaDeView() {
         <div className="flex flex-col md:flex-row items-center md:items-start gap-6 mb-10">
           <div className="flex-shrink-0">
             <Image
-              src="/logo.png"
-              alt="Universitas Legal Logo"
+              src="/img_app/contratarve-express-simbolo.svg"
+              alt="ContratarVE Express"
               width={100}
               height={100}
               className="object-contain"
@@ -19,10 +22,10 @@ export function AcercaDeView() {
           </div>
           <div className="flex flex-col justify-center mt-2 md:mt-0">
             <h1 className="font-['Inter'] font-bold text-[26px] leading-[1.2] text-[#005282]">
-              Sistema Integrado de Selección de Contratista
+              ContratarVE Express
             </h1>
             <p className="font-['Inter'] italic text-gray-500 text-[16px] mt-1">
-              Una solución innovadora de Universitas Services C.A.
+              por Universitas
             </p>
           </div>
         </div>
@@ -30,57 +33,72 @@ export function AcercaDeView() {
         {/* Content */}
         <div className="font-['Inter'] font-normal text-[15px] text-[#000000] leading-relaxed space-y-6">
           <p>
-            El Sistema Integrado de Selección de Contratista es la primera
-            plataforma digital en Venezuela diseñada específicamente para
-            automatizar y simplificar la gestión de contrataciones públicas.
-            Nuestra misión es transformar procesos administrativos densos en una
-            experiencia guiada, eficiente y 100% apegada al marco legal vigente.
+            ContratarVE Express es la versión gratuita de ContratarVE, la
+            plataforma que acompaña a los servidores públicos en la
+            sustanciación de sus contrataciones conforme a la Ley de
+            Contrataciones Públicas. Detrás de ella está el equipo
+            multidisciplinario de Universitas, con más de 25 años de experiencia
+            en contrataciones públicas.
           </p>
 
           <p>
-            Entendemos la complejidad de las modalidades de selección (Concurso
-            Abierto, Concurso Cerrado, Consulta de Precios y Contratación
-            Directa). Por ello, hemos creado esta versión gratuita para permitir
-            a los usuarios experimentar el poder de la automatización en tareas
-            críticas como la generación de manuales, el registro de proveedores
-            y el cumplimiento (compliance) de expedientes.
+            Las contrataciones públicas exigen requisitos, plazos y actos
+            precisos, y quien las sustancia responde por ellas en lo penal, lo
+            civil y lo administrativo. Por eso creamos ContratarVE Express: para
+            que pruebes sin costo tres herramientas para el concurso abierto de
+            bienes (acto único, apertura única): el manual de procedimientos, el
+            registro de proveedores y el compliance de expediente.
           </p>
 
           <div className="mt-8">
             <h3 className="font-['Inter'] font-bold text-[18px] text-[#005282] mb-4">
-              ¿Por qué utilizar nuestra plataforma?
+              ¿Por qué usar ContratarVE Express?
             </h3>
             <ul className="space-y-3 list-disc pl-5">
               <li>
-                <strong className="font-bold">Mitigación de riesgos:</strong>{' '}
-                Reduzca errores humanos en la formación de expedientes.
+                <strong className="font-bold">Seguridad:</strong> te guía paso a
+                paso para reducir los errores en la formación de tus
+                expedientes.
               </li>
               <li>
-                <strong className="font-bold">Agilidad:</strong> Genere
-                documentos base para Concursos Abiertos en minutos, no en días.
+                <strong className="font-bold">Conocimiento:</strong> pone a tu
+                alcance el criterio de expertos en contrataciones públicas y te
+                entrega tu manual de procedimientos en minutos.
               </li>
               <li>
-                <strong className="font-bold">Transparencia:</strong>{' '}
-                Estandarice sus procesos bajo los principios de economía,
-                honestidad y eficiencia que exige la Ley.
+                <strong className="font-bold">Transparencia:</strong> te ayuda a
+                ordenar tus procesos bajo los principios de economía, honestidad
+                y eficiencia que exige la ley.
               </li>
             </ul>
           </div>
 
-          <div className="bg-[#f8fafc] border-l-4 border-[#009bda] p-6 rounded-r-lg my-8">
+          <div className="bg-[#f8fafc] border-l-4 border-[#009bda] p-6 rounded-r-lg my-8 space-y-4">
+            <h3 className="font-bold">
+              Lleva tu gestión al siguiente nivel con ContratarVE Pro
+            </h3>
             <p className="m-0">
-              <strong className="font-bold">
-                Lleva tu gestión al siguiente nivel con la Versión PRO
-              </strong>
-              <br />
-              <br />
-              Mientras que esta versión gratuita te permite probar nuestras
-              funciones básicas para la modalidad de bienes, la Versión PRO es
-              un ecosistema completo diseñado para Entes y Órganos del Estado.
-              Incluye todas las modalidades de contratación, almacenamiento
-              seguro en la nube, gestión de obras y servicios, nuestro Consultor
-              IA especializado para resolver dudas legales al instante.
+              ContratarVE Express te permite probar funciones básicas para el
+              concurso abierto de bienes. ContratarVE Pro acompaña a tu
+              institución en todo el expediente, desde las actividades previas
+              hasta el contrato: los datos que cargas una vez se reutilizan
+              hasta el final, el cronograma respeta los plazos mínimos y tu
+              equipo trabaja en un mismo lugar. En los primeros meses, nuestros
+              expertos te acompañan en la implementación.
             </p>
+            <Button
+              asChild
+              className="bg-[#0097b2] hover:bg-[#008299] text-white font-semibold"
+            >
+              <a
+                href={CONTRATARVE_PRO_WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <IoLogoWhatsapp className="mr-2 h-5 w-5" />
+                Solicitar ContratarVE Pro
+              </a>
+            </Button>
           </div>
         </div>
       </div>

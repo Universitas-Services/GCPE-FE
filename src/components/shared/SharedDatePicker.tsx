@@ -62,7 +62,7 @@ export const SharedDatePicker = React.forwardRef<
           {date ? (
             format(date, 'PPP', { locale: es })
           ) : (
-            <span>Seleccione una fecha</span>
+            <span>Selecciona una fecha</span>
           )}
         </Button>
       </PopoverTrigger>

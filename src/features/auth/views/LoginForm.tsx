@@ -19,8 +19,8 @@ import { useAuth } from '../context/AuthContext';
 const loginSchema = z.object({
   username: z
     .string()
-    .min(1, { message: 'El correo electrónico es requerido' }),
-  password: z.string().min(1, { message: 'La contraseña es requerida' }),
+    .min(1, { message: 'El correo electrónico es obligatorio' }),
+  password: z.string().min(1, { message: 'La contraseña es obligatoria' }),
 });
 
 type LoginFormValues = z.infer<typeof loginSchema>;
@@ -62,11 +62,11 @@ export function LoginForm() {
         <div className="flex flex-col items-center space-y-4 text-center">
           <div className="relative w-full max-w-lg animate-in fade-in zoom-in duration-700">
             <Image
-              src="/logo-con-letra-blanco.png"
-              alt="Logo Principal"
-              width={500}
-              height={500}
-              className="object-contain drop-shadow-xl"
+              src="/img_app/contratarve-express-horizontal.svg"
+              alt="ContratarVE Express"
+              width={480}
+              height={73}
+              className="mx-auto h-auto w-full max-w-[480px]"
               priority
             />
           </div>
@@ -79,16 +79,16 @@ export function LoginForm() {
           <div className="flex flex-col items-center space-y-2 text-center">
             <div className="mb-2">
               <Image
-                src="/logo.png"
-                alt="Logo Pequeño"
-                width={50}
-                height={50}
-                className="h-12 w-auto"
+                src="/img_app/contratarve-express-simbolo.svg"
+                alt="ContratarVE Express"
+                width={48}
+                height={48}
+                className="h-12 w-12"
               />
             </div>
             <h1 className="app-title">Bienvenido</h1>
             <p className="text-sm text-[#66686A] mt-2">
-              Ingresa tus credenciales para acceder al sistema
+              Ingresa tus credenciales para acceder
             </p>
           </div>
 
@@ -184,7 +184,7 @@ export function LoginForm() {
               href="/register"
               className="font-bold text-[#0091B2] hover:text-[#005282]"
             >
-              Registrate AQUÍ
+              Regístrate aquí
             </Link>
           </div>
         </div>
