@@ -27,7 +27,7 @@ export function ManualForm() {
   const onSubmit = (data: ManualFormSchema) => {
     setIsSubmitting(true);
     toast.info(
-      <span className="text-slate-800 font-medium">
+      <span className="font-medium">
         Estamos elaborando tu manual. En breve podrás descargarlo desde tu
         correo electrónico. Serás redirigido a la página de inicio.
       </span>,
@@ -38,7 +38,7 @@ export function ManualForm() {
     createManual(data)
       .then(() => {
         toast.success(
-          <span className="text-slate-800 font-medium">
+          <span className="font-medium">
             Tu manual ha sido elaborado y enviado a tu correo electrónico.
           </span>,
           { position: 'bottom-center', duration: 6000 }
@@ -47,7 +47,7 @@ export function ManualForm() {
       .catch((error) => {
         console.error(error);
         toast.error(
-          <span className="text-slate-800 font-medium">
+          <span className="font-medium">
             No pudimos enviar tu manual. Inténtalo de nuevo o escríbenos a
             soporte.
           </span>,
