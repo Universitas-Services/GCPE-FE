@@ -7,6 +7,7 @@ import {
 } from '@/components/ui/popover';
 import { useState } from 'react';
 import { ProUpgradeModal } from '@/components/advertisements/ProUpgradeModal';
+import { ProBadge } from '@/components/shared/ProBadge';
 
 interface ProviderActionMenuProps {
   providerId: number;
@@ -30,7 +31,7 @@ export function ProviderActionMenu({ providerId }: ProviderActionMenuProps) {
       <Popover>
         <PopoverTrigger asChild>
           <Button variant="ghost" className="h-8 w-8 p-0">
-            <span className="sr-only">Abrir menu</span>
+            <span className="sr-only">Abrir menú</span>
             <MoreHorizontal className="h-4 w-4" />
           </Button>
         </PopoverTrigger>
@@ -43,6 +44,7 @@ export function ProviderActionMenu({ providerId }: ProviderActionMenuProps) {
             >
               <FileText className="mr-2 h-4 w-4" />
               Ver detalles
+              <ProBadge className="ml-auto" />
             </Button>
             <Button
               variant="ghost"
@@ -51,6 +53,7 @@ export function ProviderActionMenu({ providerId }: ProviderActionMenuProps) {
             >
               <Mail className="mr-2 h-4 w-4" />
               Enviar certificado
+              <ProBadge className="ml-auto" />
             </Button>
             <Button
               variant="ghost"
@@ -59,6 +62,7 @@ export function ProviderActionMenu({ providerId }: ProviderActionMenuProps) {
             >
               <Upload className="mr-2 h-4 w-4" />
               Cargar documento
+              <ProBadge className="ml-auto" />
             </Button>
             <Button
               variant="ghost"
@@ -67,6 +71,7 @@ export function ProviderActionMenu({ providerId }: ProviderActionMenuProps) {
             >
               <Trash2 className="mr-2 h-4 w-4" />
               Eliminar proveedor
+              <ProBadge className="ml-auto" />
             </Button>
           </div>
         </PopoverContent>

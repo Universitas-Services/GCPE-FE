@@ -35,20 +35,20 @@ export function ComplianceQuestionItem({
 
       <div className="flex flex-wrap gap-2">
         <SelectionButton
-          label="SI"
+          label="Sí"
           isSelected={value === 'SI'}
           onClick={() => onChange('SI')}
           width="w-[43px]"
         />
         <SelectionButton
-          label="NO"
+          label="No"
           isSelected={value === 'NO'}
           onClick={() => onChange('NO')}
           width="w-[43px]"
         />
         {!hideNoAplica && (
           <SelectionButton
-            label="NO APLICA"
+            label="No aplica"
             isSelected={value === 'NO_APLICA'}
             onClick={() => onChange('NO_APLICA')}
             width="w-[79px]"

@@ -2,10 +2,10 @@
 
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { useRouter } from 'next/navigation';
 import { X, CheckCircle2 } from 'lucide-react';
 import { IoMdTrophy } from 'react-icons/io';
 import { Button } from '@/components/ui/button';
+import { CONTRATARVE_PRO_WHATSAPP_URL } from '@/lib/contratarve';
 
 interface ProUpgradeModalProps {
   isOpen: boolean;
@@ -26,19 +26,18 @@ const features = [
     description: 'Generación automática de expedientes de contrataciones',
   },
   {
-    title: 'Reportes de cumplimientos',
+    title: 'Reportes de cumplimiento',
     description:
-      'Análisis de revisión de cumplimientos en los expediente de contrataciones',
+      'Análisis de revisión de cumplimiento en los expedientes de contrataciones',
   },
   {
     title: 'Registro y control de proveedores',
     description:
-      'Métricas precisas de los proveedores registrados y control de su status',
+      'Métricas precisas de los proveedores registrados y control de su estatus',
   },
 ];
 
 export function ProUpgradeModal({ isOpen, onClose }: ProUpgradeModalProps) {
-  const router = useRouter();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -60,7 +59,7 @@ export function ProUpgradeModal({ isOpen, onClose }: ProUpgradeModalProps) {
 
   const handleUpgrade = () => {
     onClose();
-    router.push('/upgrade');
+    window.open(CONTRATARVE_PRO_WHATSAPP_URL, '_blank', 'noopener,noreferrer');
   };
 
   const handleOverlayClick = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -99,7 +98,7 @@ export function ProUpgradeModal({ isOpen, onClose }: ProUpgradeModalProps) {
             className="text-xl font-semibold text-[#005282] leading-tight mb-3"
             style={{ fontFamily: 'Inter, sans-serif' }}
           >
-            Potencia tu gestión con la versión PRO
+            Potencia tu gestión con ContratarVE Pro
           </h2>
 
           {/* Subtitle */}

@@ -141,11 +141,11 @@ describe('providerSchema', () => {
     }
   });
 
-  it('should allow desea_version_pro_proveedores to be optional', () => {
+  it('should require desea_version_pro_proveedores', () => {
     const dataWithout = { ...validData };
     delete (dataWithout as any).desea_version_pro_proveedores;
     const result = providerSchema.safeParse(dataWithout);
-    expect(result.success).toBe(true);
+    expect(result.success).toBe(false);
   });
 
   it('should allow tipo_entidad_juridica to be optional', () => {

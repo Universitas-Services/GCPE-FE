@@ -30,9 +30,9 @@ const FORMALITIES_ARCHIVE_QUESTIONS = [
   {
     id: 24,
     question:
-      '¿El expediente de contrataciones incluyó el cumplimiento del compromiso de responsabilidad social?',
+      '¿Se verificó que el archivo y custodia del expediente se realizó en la unidad administrativa financiera del ente contratante, (o en la unidad que corresponda según la normativa interna) cumpliendo con lo dispuesto en el Art. 34, numeral 5 de la normativa aplicable?',
     citation:
-      'Artículos 6.24, 19, 20 LCP; 32.13 RLCP; 31, 32 LOPA; 6 LCC; 38.5.91.1.9.29 LOCGR; 34 (2) NORMAS DE CONTROL INTERNO SUNAI.',
+      'Artículos 32 RLCP; 31, 32 LOPA; 6 LCC; 38.5.91.1.9.29 LOCGR; 34 (5) NORMAS DE CONTROL INTERNO SUNAI.',
   },
 ];
 

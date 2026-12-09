@@ -53,11 +53,11 @@ function RecoveryContent() {
         <div className="flex flex-col items-center space-y-4 text-center">
           <div className="relative w-full max-w-lg animate-in fade-in zoom-in duration-700">
             <Image
-              src="/logo-con-letra-blanco.png"
-              alt="Logo Principal"
-              width={500}
-              height={500}
-              className="object-contain drop-shadow-xl"
+              src="/img_app/contratarve-express-horizontal.svg"
+              alt="ContratarVE Express"
+              width={480}
+              height={73}
+              className="mx-auto h-auto w-full max-w-[480px]"
               priority
             />
           </div>

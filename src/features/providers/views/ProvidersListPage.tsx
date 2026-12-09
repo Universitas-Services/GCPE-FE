@@ -61,15 +61,12 @@ export default function ProvidersListPage() {
     setPage(1); // Reset pagination on new search
   };
 
-  const handleSort = (sortType: 'alphabetical' | 'razon_social') => {
-    const sorted = [...providers].sort((a, b) => {
-      if (sortType === 'alphabetical') {
-        return a.nombre_proveedor.localeCompare(b.nombre_proveedor);
-      } else {
-        return a.nombre_proveedor.localeCompare(b.nombre_proveedor);
-      }
-    });
-    setProviders(sorted);
+  const handleSortAlphabetical = () => {
+    setProviders((prev) =>
+      [...prev].sort((a, b) =>
+        a.nombre_proveedor.localeCompare(b.nombre_proveedor, 'es')
+      )
+    );
   };
 
   const totalPages = Math.ceil(total / pageSize);
@@ -89,7 +86,10 @@ export default function ProvidersListPage() {
             {error}
           </div>
         )}
-        <ProviderFilter onSearch={handleSearch} onSortChange={handleSort} />
+        <ProviderFilter
+          onSearch={handleSearch}
+          onSortAlphabetical={handleSortAlphabetical}
+        />
         <ProviderTable providers={providers} isLoading={isLoading} />
 
         {/* Pagination Controls */}

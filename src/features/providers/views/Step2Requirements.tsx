@@ -3,7 +3,11 @@ import { useProviderForm } from '../context/ProviderFormContext';
 import { Button } from '@/components/ui/button';
 
 export const Step2Requirements: React.FC = () => {
-  const { formData, updateFormData } = useProviderForm();
+  const { formData, updateFormData, errors } = useProviderForm();
+  const faltanRespuestas =
+    Boolean(errors.tiene_rnc) ||
+    Boolean(errors.tiene_solvencia_laboral) ||
+    Boolean(errors.tiene_licencia_municipal);
 
   const handleBooleanChange = (name: string, value: boolean) => {
     updateFormData({ [name]: value });
@@ -30,7 +34,7 @@ export const Step2Requirements: React.FC = () => {
           }`}
           size="lg"
         >
-          SI
+          Sí
         </Button>
         <Button
           type="button"
@@ -41,7 +45,7 @@ export const Step2Requirements: React.FC = () => {
           }`}
           size="lg"
         >
-          NO
+          No
         </Button>
       </div>
     </div>
@@ -51,22 +55,28 @@ export const Step2Requirements: React.FC = () => {
     <div className="flex flex-col h-full flex-grow">
       <div className="flex-grow flex flex-col justify-center space-y-8 max-w-2xl mx-auto w-full form-label-titulos">
         <BooleanGroup
-          label="¿Está registrado en el Registro Nacional de Contratista (RNC)?"
+          label="¿El proveedor está inscrito en el Registro Nacional de Contratistas (RNC)?"
           name="tiene_rnc"
           value={formData.tiene_rnc}
         />
 
         <BooleanGroup
-          label="¿Tiene solvencia laboral vigente?"
+          label="¿El proveedor tiene solvencia laboral vigente?"
           name="tiene_solvencia_laboral"
           value={formData.tiene_solvencia_laboral}
         />
 
         <BooleanGroup
-          label="¿Tiene licencia de funcionamiento municipal vigente?"
+          label="¿El proveedor tiene licencia de funcionamiento municipal vigente?"
           name="tiene_licencia_municipal"
           value={formData.tiene_licencia_municipal}
         />
+
+        {faltanRespuestas && (
+          <p role="alert" className="text-red-500 text-sm text-center">
+            Debes llenar todos los campos del formulario.
+          </p>
+        )}
       </div>
     </div>
   );

@@ -7,6 +7,10 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion';
+import {
+  CONTRATARVE_CONTACT_EMAIL,
+  CONTRATARVE_PRO_WHATSAPP_URL,
+} from '@/lib/contratarve';
 
 interface FAQQuestion {
   question: string;
@@ -19,20 +23,23 @@ interface FAQCategory {
   questions: FAQQuestion[];
 }
 
+const LINK_CLASS = 'text-[#005282] underline underline-offset-2';
+
 const faqItems: FAQCategory[] = [
   {
     id: 'item-1',
     title: 'Preguntas generales',
     questions: [
       {
-        question: '¿Qué es el Sistema Integrado de Selección de Contratista?',
+        question: '¿Qué es ContratarVE Express?',
         answer:
-          'Es una herramienta tecnológica diseñada para asistir a los servidores públicos en la elaboración, control y auditoría de expedientes de contratación pública en Venezuela, asegurando el cumplimiento de la Ley de Contrataciones Públicas.',
+          'Es la versión gratuita de ContratarVE, la plataforma de Universitas para que los servidores públicos sustancien sus contrataciones conforme a la Ley de Contrataciones Públicas. Con ContratarVE Express generas un manual de procedimientos de demostración, llevas un registro básico de tus proveedores y revisas el cumplimiento de un expediente de concurso abierto.',
       },
       {
-        question: '¿Esta aplicación sustituye el criterio legal del ente?',
+        question:
+          '¿ContratarVE Express sustituye el criterio legal de mi institución?',
         answer:
-          'No. La aplicación es un asistente de automatización que facilita el trabajo, pero la responsabilidad final y la validación de los actos motivados corresponden a las unidades usuarias y contratantes según la ley.',
+          'No. ContratarVE Express te guía y automatiza parte del trabajo, pero la validación de los actos y la responsabilidad final siguen siendo de las unidades usuarias y contratantes de tu institución, como lo establece la ley.',
       },
     ],
   },
@@ -41,14 +48,55 @@ const faqItems: FAQCategory[] = [
     title: 'Cuentas y versiones',
     questions: [
       {
-        question: '¿Qué incluye la versión gratuita?',
-        answer:
-          'Permite generar demostraciones de manuales de contrataciones públicas para Concursos Abiertos (Bienes - Acto único, Apertura Única), realizar un registro básico de proveedores y probar el módulo de compliance para expedientes de Concurso abierto  Acto único, Apertura Única.',
+        question: '¿Qué incluye ContratarVE Express?',
+        answer: (
+          <>
+            <p>
+              Tres herramientas gratuitas para el concurso abierto de bienes
+              (acto único, apertura única):
+            </p>
+            <ul className="mt-2 list-disc space-y-1 pl-5">
+              <li>
+                <strong>Manual de procedimientos:</strong> generas un manual de
+                demostración con los datos de tu institución y lo recibes en tu
+                correo.
+              </li>
+              <li>
+                <strong>Registro de proveedores:</strong> registras a tus
+                proveedores y los consultas en un listado simple dentro de la
+                plataforma.
+              </li>
+              <li>
+                <strong>Compliance de expediente:</strong> respondes las
+                preguntas de cumplimiento de un expediente y recibes en tu
+                correo un reporte de hallazgos.
+              </li>
+            </ul>
+          </>
+        ),
       },
       {
-        question: '¿Cómo adquirir la Versión PRO para mi institución?',
-        answer:
-          'La Versión PRO está diseñada para una implementación integral en Entes u Órganos. Puedes solicitar una demostración personalizada y un presupuesto formal a través del botón "Actualizar a Pro" o contactando a nuestro equipo de ventas.',
+        question: '¿Cómo obtengo ContratarVE Pro para mi institución?',
+        answer: (
+          <p>
+            ContratarVE Pro lleva todo el expediente de tu ente en una sola
+            plataforma, desde las actividades previas hasta el contrato, en
+            todas las modalidades: concurso abierto, concurso cerrado, consulta
+            de precios, contratación directa y modalidades excluidas. Genera los
+            documentos de cada fase con los datos que cargas una sola vez, y en
+            los primeros meses te acompañan especialistas de Universitas con más
+            de 25 años de experiencia en contrataciones públicas.{' '}
+            <a
+              href={CONTRATARVE_PRO_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={LINK_CLASS}
+            >
+              Escríbenos por WhatsApp
+            </a>{' '}
+            para agendar una demo y recibir un presupuesto.
+          </p>
+        ),
       },
     ],
   },
@@ -58,14 +106,14 @@ const faqItems: FAQCategory[] = [
     questions: [
       {
         question:
-          '¿Puedo gestionar Contrataciones Directas o Consultas de Precios aquí?',
+          '¿Puedo trabajar otras modalidades de contratación en ContratarVE Express?',
         answer:
-          'En esta versión gratuita solo está habilitada la modalidad de Concurso Abierto (Bienes - Acto único, Apertura Única). Las modalidades de Consulta de Precios, Concurso Cerrado y Contratación Directa (incluyendo sus actos motivados) están disponibles exclusivamente en la versión PRO.',
+          'No. ContratarVE Express solo trabaja con el concurso abierto de bienes (acto único, apertura única). Las demás modalidades (concurso cerrado, consulta de precios, contratación directa y modalidades excluidas) están en ContratarVE Pro.',
       },
       {
-        question: '¿Cómo recibo el Manual Express que generé?',
+        question: '¿Cómo recibo el manual de procedimientos que generé?',
         answer:
-          'Una vez completados los datos, el sistema procesa la información y enviará un documento de demostración al correo electrónico que registraste en el formulario.',
+          'Cuando completas el formulario, ContratarVE Express genera el manual en PDF y lo envía al correo electrónico que indicaste. Llega en pocos minutos. Si no lo ves en tu bandeja de entrada, revisa la carpeta de spam.',
       },
     ],
   },
@@ -74,9 +122,9 @@ const faqItems: FAQCategory[] = [
     title: 'Datos y seguridad',
     questions: [
       {
-        question: '¿Están seguros mis datos de proveedores?',
+        question: '¿Están protegidos mis datos y los de mis proveedores?',
         answer:
-          'Sí. Utilizamos protocolos de seguridad para proteger la información registrada. Sin embargo, para la gestión masiva de expedientes institucionales y respaldo en la nube de alta disponibilidad, recomendamos el uso de la versión PRO.',
+          'Sí. Protegemos con protocolos de seguridad la información que registras en ContratarVE Express.',
       },
     ],
   },
@@ -85,9 +133,19 @@ const faqItems: FAQCategory[] = [
     title: 'Soporte y contacto',
     questions: [
       {
-        question: '¿Dónde reporto un error o hacer una sugerencia?',
-        answer:
-          'Valoramos mucho el feedback de los usuarios en esta etapa. Puedes escribirnos a soporte@universitas.legal o a través de nuestras redes en Universitas Services.',
+        question: '¿Dónde reporto un error o hago una sugerencia?',
+        answer: (
+          <p>
+            Escríbenos a{' '}
+            <a
+              href={`mailto:${CONTRATARVE_CONTACT_EMAIL}`}
+              className={LINK_CLASS}
+            >
+              {CONTRATARVE_CONTACT_EMAIL}
+            </a>
+            . Tus comentarios nos ayudan a mejorar ContratarVE Express.
+          </p>
+        ),
       },
     ],
   },

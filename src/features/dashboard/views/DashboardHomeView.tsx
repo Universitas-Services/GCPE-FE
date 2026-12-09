@@ -30,6 +30,8 @@ import {
   FileText,
 } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Copyright } from '@/components/shared/Copyright';
+import { CONTRATARVE_PRO_WHATSAPP_URL } from '@/lib/contratarve';
 
 export function DashboardHomeView() {
   const [profile, setProfile] = useState<ProfileResponse | null>(null);
@@ -80,9 +82,7 @@ export function DashboardHomeView() {
               </span>
             </h1>
           )}
-          <p className="form-description">
-            Aquí tienes el resumen de tu gestión hoy.
-          </p>
+          <p className="form-description">¿Qué quieres hacer hoy?</p>
         </div>
         {/* Main Modules */}
         <div className="flex flex-col gap-1.5">
@@ -94,7 +94,7 @@ export function DashboardHomeView() {
               <div className="bg-[#005496] rounded-sm"></div>
             </div>
             <h2 className="font-inter font-bold text-[#005282]">
-              Módulos Principales
+              Módulos principales
             </h2>
           </div>
 
@@ -108,7 +108,7 @@ export function DashboardHomeView() {
                     <Book className="w-4 h-4 text-[#005496]" />
                   </div>
                   <CardTitle className="dashboard-card-title text-[#005282]">
-                    Manual de procedimientos express
+                    Manual de procedimientos
                   </CardTitle>
                 </div>
                 <CardDescription className="form-label-ejemplo">
@@ -144,7 +144,7 @@ export function DashboardHomeView() {
                     <Store className="w-4 h-4 text-[#00C853]" />
                   </div>
                   <CardTitle className="dashboard-card-title text-[#005282]">
-                    Registro de Proveedores
+                    Registro de proveedores
                   </CardTitle>
                 </div>
                 <CardDescription className="form-label-ejemplo">
@@ -182,9 +182,9 @@ export function DashboardHomeView() {
                   </CardTitle>
                 </div>
                 <CardDescription className="form-label-ejemplo">
-                  Válida al instante el cumplimiento documental de expedientes
+                  Valida al instante el cumplimiento documental de expedientes
                   de bienes bajo la modalidad de concurso abierto, acto único y
-                  apertura única .
+                  apertura única.
                 </CardDescription>
               </CardHeader>
               <CardContent className="p-0 mt-1.5 pt-1.5 border-t border-slate-100 flex justify-center w-full">
@@ -225,16 +225,21 @@ export function DashboardHomeView() {
               </CardDescription>
             </CardHeader>
             <CardContent className="p-0 mt-1.5 pt-1.5 border-t border-slate-100 flex justify-center w-full">
-              <Link href="/pro" className="z-10 flex justify-center">
+              <a
+                href={CONTRATARVE_PRO_WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="z-10 flex justify-center"
+              >
                 <Button
                   variant="secondary"
                   size="sm"
                   className="w-full md:w-auto bg-white text-[#0091BE] hover:bg-slate-50 shadow-md border-0 font-bold gap-1.5 h-8 px-4 text-xs hover:scale-105 transition-transform cursor-pointer"
                 >
-                  Actualizar a la versión PRO{' '}
+                  Actualizar a ContratarVE Pro{' '}
                   <ArrowRight className="w-3.5 h-3.5 ml-1" />
                 </Button>
-              </Link>
+              </a>
             </CardContent>
           </Card>
 
@@ -258,16 +263,21 @@ export function DashboardHomeView() {
               </CardDescription>
             </CardHeader>
             <CardContent className="p-0 mt-1.5 pt-1.5 border-t border-slate-100 flex justify-center w-full">
-              <Link href="/pro" className="z-10 flex justify-center">
+              <a
+                href={CONTRATARVE_PRO_WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="z-10 flex justify-center"
+              >
                 <Button
                   variant="secondary"
                   size="sm"
                   className="w-full md:w-auto bg-white text-[#0091BE] hover:bg-slate-50 shadow-md border-0 font-bold gap-1.5 h-8 px-4 text-xs hover:scale-105 transition-transform cursor-pointer"
                 >
-                  Actualizar a la versión PRO{' '}
+                  Actualizar a ContratarVE Pro{' '}
                   <ArrowRight className="w-3.5 h-3.5 ml-1" />
                 </Button>
-              </Link>
+              </a>
             </CardContent>
           </Card>
 
@@ -287,20 +297,25 @@ export function DashboardHomeView() {
                 Lleva el control total de tus proveedores: gestiona su
                 información documental, emite certificados de registro y asegura
                 la actualización anual en cumplimiento con las Normas de Control
-                Interno de la SUNAI .
+                Interno de la SUNAI.
               </CardDescription>
             </CardHeader>
             <CardContent className="p-0 mt-1.5 pt-1.5 border-t border-slate-100 flex justify-center w-full">
-              <Link href="/pro" className="z-10 flex justify-center">
+              <a
+                href={CONTRATARVE_PRO_WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="z-10 flex justify-center"
+              >
                 <Button
                   variant="secondary"
                   size="sm"
                   className="w-full md:w-auto bg-white text-[#0091BE] hover:bg-slate-50 shadow-md border-0 font-bold gap-1.5 h-8 px-4 text-xs hover:scale-105 transition-transform cursor-pointer"
                 >
-                  Actualizar a la versión PRO{' '}
+                  Actualizar a ContratarVE Pro{' '}
                   <ArrowRight className="w-3.5 h-3.5 ml-1" />
                 </Button>
-              </Link>
+              </a>
             </CardContent>
           </Card>
         </div>
@@ -320,23 +335,27 @@ export function DashboardHomeView() {
               </h3>
               <p className="text-teal-50 text-[11px] md:text-xs max-w-xl leading-snug mt-1 font-semibold">
                 Desbloquea la generación automática de tus expedientes de
-                Contrataciones Públicas, el análisis de cumplimiento porcentual
-                de tus expedientes, gestión avanzada de los proveedores
-                registrados al instante.
+                contrataciones públicas, el análisis porcentual de cumplimiento
+                y la gestión avanzada de tus proveedores.
               </p>
             </div>
           </div>
 
-          <Link href="/pro" className="z-10 w-full md:w-auto mt-2 md:mt-0">
+          <a
+            href={CONTRATARVE_PRO_WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="z-10 w-full md:w-auto mt-2 md:mt-0"
+          >
             <Button
               variant="secondary"
               size="sm"
               className="w-full md:w-auto bg-white text-[#0091BE] hover:bg-slate-50 shadow-md border-0 font-bold gap-2 h-10 px-6 text-sm hover:scale-105 transition-transform cursor-pointer"
             >
-              Actualizar a la versión PRO{' '}
+              Actualizar a ContratarVE Pro{' '}
               <ArrowRight className="w-4 h-4 ml-1" />
             </Button>
-          </Link>
+          </a>
         </div>
 
         {/* Social Networks */}
@@ -377,12 +396,7 @@ export function DashboardHomeView() {
 
         {/* Copyright */}
         <div className="px-3 pb-2 pt-1 text-center">
-          <p
-            className="text-[7px] font-bold text-[#727272] leading-tight"
-            style={{ fontFamily: 'Inter, sans-serif' }}
-          >
-            Copyright © 2026 Universitas Services | GESTOR CONTRATACIONES
-          </p>
+          <Copyright />
         </div>
       </div>
 

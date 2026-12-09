@@ -22,42 +22,51 @@ describe('LoginForm UI & Integration', () => {
 
   it('should render all form fields correctly', () => {
     render(<LoginForm />);
-    
+
     expect(screen.getByLabelText(/Correo electrónico/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/Contraseña/i)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Iniciar sesión/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: /Iniciar sesión/i })
+    ).toBeInTheDocument();
   });
 
   it('should display validation errors if fields are empty on submit', async () => {
     const user = userEvent.setup();
     render(<LoginForm />);
-    
+
     const submitBtn = screen.getByRole('button', { name: /Iniciar sesión/i });
     await user.click(submitBtn);
 
     // Zod validation messages
-    expect(await screen.findByText('El correo electrónico es requerido')).toBeInTheDocument();
-    expect(await screen.findByText('La contraseña es requerida')).toBeInTheDocument();
+    expect(
+      await screen.findByText('El correo electrónico es obligatorio')
+    ).toBeInTheDocument();
+    expect(
+      await screen.findByText('La contraseña es obligatoria')
+    ).toBeInTheDocument();
     expect(mockLogin).not.toHaveBeenCalled();
   });
 
   it('should call login from useAuth when valid data is submitted', async () => {
     const user = userEvent.setup();
     render(<LoginForm />);
-    
-    await user.type(screen.getByLabelText(/Correo electrónico/i), 'test@example.com');
+
+    await user.type(
+      screen.getByLabelText(/Correo electrónico/i),
+      'test@example.com'
+    );
     await user.type(screen.getByLabelText(/Contraseña/i), 'password123');
-    
+
     // Configurar login para que se resuelva exitosamente
     mockLogin.mockResolvedValueOnce(undefined);
-    
+
     const submitBtn = screen.getByRole('button', { name: /Iniciar sesión/i });
     await user.click(submitBtn);
 
     await waitFor(() => {
       expect(mockLogin).toHaveBeenCalledWith({
         username: 'test@example.com',
-        password: 'password123'
+        password: 'password123',
       });
     });
   });
@@ -65,15 +74,22 @@ describe('LoginForm UI & Integration', () => {
   it('should display global error message if login throws an error', async () => {
     const user = userEvent.setup();
     render(<LoginForm />);
-    
-    await user.type(screen.getByLabelText(/Correo electrónico/i), 'test@example.com');
+
+    await user.type(
+      screen.getByLabelText(/Correo electrónico/i),
+      'test@example.com'
+    );
     await user.type(screen.getByLabelText(/Contraseña/i), 'wrong');
-    
-    mockLogin.mockRejectedValueOnce(new Error('Credenciales inválidas dictadas por API'));
-    
+
+    mockLogin.mockRejectedValueOnce(
+      new Error('Credenciales inválidas dictadas por API')
+    );
+
     const submitBtn = screen.getByRole('button', { name: /Iniciar sesión/i });
     await user.click(submitBtn);
 
-    expect(await screen.findByText(/Credenciales inválidas dictadas por API/i)).toBeInTheDocument();
+    expect(
+      await screen.findByText(/Credenciales inválidas dictadas por API/i)
+    ).toBeInTheDocument();
   });
 });

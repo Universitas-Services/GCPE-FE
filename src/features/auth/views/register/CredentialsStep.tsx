@@ -20,7 +20,7 @@ const credentialsSchema = z
       .min(6, { message: 'La contraseña debe tener al menos 6 caracteres' }),
     confirmPassword: z
       .string()
-      .min(6, { message: 'La confirmación de contraseña es requerida' }),
+      .min(6, { message: 'La confirmación de contraseña es obligatoria' }),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: 'Las contraseñas no coinciden',

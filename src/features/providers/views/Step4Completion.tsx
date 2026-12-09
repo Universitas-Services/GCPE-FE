@@ -3,7 +3,7 @@ import { useProviderForm } from '../context/ProviderFormContext';
 import { Button } from '@/components/ui/button';
 
 export const Step4Completion: React.FC = () => {
-  const { formData, updateFormData } = useProviderForm();
+  const { formData, updateFormData, errors } = useProviderForm();
 
   const handleBooleanChange = (value: boolean) => {
     updateFormData({ desea_version_pro_proveedores: value });
@@ -45,6 +45,11 @@ export const Step4Completion: React.FC = () => {
               No
             </Button>
           </div>
+          {errors.desea_version_pro_proveedores && (
+            <p role="alert" className="text-red-500 text-sm mt-3">
+              {errors.desea_version_pro_proveedores}
+            </p>
+          )}
         </div>
       </div>
     </div>
