@@ -83,7 +83,7 @@ function ComplianceContent() {
     if (!generalData.email) {
       toast.error('Faltan los datos generales', {
         description: (
-          <span className="text-slate-800 font-medium">
+          <span className="font-medium">
             Completa el paso 1 con tu correo electrónico y los datos del
             expediente antes de generar el reporte.
           </span>
@@ -102,7 +102,7 @@ function ComplianceContent() {
       );
       toast.success('¡Reporte enviado!', {
         description: (
-          <span className="text-slate-800 font-medium">
+          <span className="font-medium">
             Tu reporte de compliance se ha generado y enviado a tu correo
             electrónico de forma exitosa. Serás redirigido a la página de
             inicio.
@@ -118,7 +118,7 @@ function ComplianceContent() {
       console.error('Error al generar compliance:', error);
       toast.error('Ocurrió un error', {
         description: (
-          <span className="text-slate-800 font-medium">
+          <span className="font-medium">
             {error instanceof Error
               ? error.message
               : 'No pudimos generar tu reporte. Inténtalo más tarde.'}

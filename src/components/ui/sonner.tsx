@@ -11,7 +11,9 @@ import { useTheme } from 'next-themes';
 import { Toaster as Sonner, type ToasterProps } from 'sonner';
 
 const Toaster = ({ ...props }: ToasterProps) => {
-  const { theme = 'system' } = useTheme();
+  // La app no tiene modo oscuro (no hay ThemeProvider): con 'system' los avisos
+  // salían oscuros en equipos con tema oscuro y su texto no se leía.
+  const { theme = 'light' } = useTheme();
 
   return (
     <Sonner
