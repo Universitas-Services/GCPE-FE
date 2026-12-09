@@ -62,7 +62,19 @@ export const complianceService = {
       caaue24_archivo_custodia: mapAnswer(answers[24]),
     };
 
-    complianceFormSchema.parse(payload);
+    // Validación previa al envío: el error se muestra al usuario, así que va
+    // en español y sin el detalle técnico de zod.
+    const validacion = complianceFormSchema.safeParse(payload);
+    if (!validacion.success) {
+      const faltaCorreo = validacion.error.issues.some(
+        (issue) => issue.path[0] === 'persona_contacto'
+      );
+      throw new Error(
+        faltaCorreo
+          ? 'Falta el correo electrónico del paso 1 (Datos generales). Complétalo y vuelve a generar el reporte.'
+          : 'Faltan datos del formulario. Revisa los pasos anteriores y vuelve a generar el reporte.'
+      );
+    }
 
     const response = await fetchApi('/api/compliance/enviar-email', {
       method: 'POST',

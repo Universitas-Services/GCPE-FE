@@ -155,7 +155,8 @@ describe('complianceService', () => {
       // Schema validates email, so 'NA' will fail z.string().email()
       await expect(
         complianceService.submitComplianceForm(emptyData, answers)
-      ).rejects.toThrow();
+      ).rejects.toThrow('Falta el correo electrónico del paso 1');
+      expect(mockFetchApi).not.toHaveBeenCalled();
     });
   });
 
