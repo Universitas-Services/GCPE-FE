@@ -258,7 +258,7 @@ export function Sidebar({ className }: SidebarProps) {
           ],
         },
         {
-          label: 'Elaboración de Expediente de selección de Contratista',
+          label: 'Elaboración de expediente de selección de contratista',
           icon: PencilSquareIcon,
           href: '/elaboracion',
           active: pathname.startsWith('/elaboracion'),
@@ -266,7 +266,7 @@ export function Sidebar({ className }: SidebarProps) {
           onClick: () => setIsProModalOpen(true),
         },
         {
-          label: 'Compliance de Expediente de selección de Contratista',
+          label: 'Compliance de expediente de selección de contratista',
           icon: IoDocumentTextOutline,
           href: '/compliance',
           active: pathname.startsWith('/compliance'),
@@ -599,13 +599,13 @@ export function MobileSidebar() {
       title: 'Menú principal',
       items: [
         {
-          label: 'Dashboard',
+          label: 'Inicio',
           icon: IoIosJournal,
           href: '/inicio',
           active: pathname === '/inicio',
         },
         {
-          label: 'Manual',
+          label: 'Manual de procedimientos',
           icon: BookOpenIcon,
           href: '/manual',
           active: pathname.startsWith('/manual'),
@@ -618,19 +618,19 @@ export function MobileSidebar() {
           hasDropdown: true,
           children: [
             {
-              label: 'Registro',
+              label: 'Registrar nuevo proveedor',
               href: '/proveedores/registro',
               active: pathname === '/proveedores/registro',
             },
             {
-              label: 'Listar proveedores',
+              label: 'Ver proveedores registrados',
               href: '/proveedores/lista',
               active: pathname === '/proveedores/lista',
             },
           ],
         },
         {
-          label: 'Elaboración de Expediente de selección de Contratista',
+          label: 'Elaboración de expediente de selección de contratista',
           icon: PencilSquareIcon,
           href: '/elaboracion',
           active: pathname.startsWith('/elaboracion'),
@@ -638,7 +638,7 @@ export function MobileSidebar() {
           onClick: () => setIsProModalOpen(true),
         },
         {
-          label: 'Compliance de Expediente de selección de Contratista',
+          label: 'Compliance de expediente de selección de contratista',
           icon: IoDocumentTextOutline,
           href: '/compliance',
           active: pathname.startsWith('/compliance'),
