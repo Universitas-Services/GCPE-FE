@@ -89,7 +89,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           data.code === 'authentication_failed' &&
           data.detail === 'No active account found with the given credentials'
         ) {
-          throw new Error('Credenciales inválidas.');
+          // El backend responde igual si la contraseña es incorrecta o si
+          // la cuenta aún no se activó con el enlace del correo.
+          throw new Error(
+            'Correo o contraseña incorrectos. Si acabas de registrarte, primero activa tu cuenta con el enlace que te enviamos por correo.'
+          );
         }
         throw new Error(data.detail || 'Error al iniciar sesión');
       }

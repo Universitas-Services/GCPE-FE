@@ -77,6 +77,35 @@ describe('LoginForm UI & Integration', () => {
     });
   });
 
+  it('el campo de correo no pone mayúsculas en el móvil', () => {
+    render(<LoginForm />);
+    const correo = screen.getByLabelText(/Correo electrónico/i);
+    expect(correo).toHaveAttribute('autocapitalize', 'none');
+    expect(correo).toHaveAttribute('autocorrect', 'off');
+    expect(correo).toHaveAttribute('inputmode', 'email');
+    expect(correo).toHaveAttribute('spellcheck', 'false');
+  });
+
+  it('quita los espacios del correo antes de iniciar sesión', async () => {
+    const user = userEvent.setup();
+    render(<LoginForm />);
+
+    await user.type(
+      screen.getByLabelText(/Correo electrónico/i),
+      '  test@example.com '
+    );
+    await user.type(screen.getByLabelText(/Contraseña/i), 'password123');
+    mockLogin.mockResolvedValueOnce(undefined);
+    await user.click(screen.getByRole('button', { name: /Iniciar sesión/i }));
+
+    await waitFor(() => {
+      expect(mockLogin).toHaveBeenCalledWith({
+        username: 'test@example.com',
+        password: 'password123',
+      });
+    });
+  });
+
   it('should display global error message if login throws an error', async () => {
     const user = userEvent.setup();
     render(<LoginForm />);

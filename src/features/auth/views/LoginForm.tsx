@@ -20,6 +20,7 @@ import { AvisoActivacion } from './AvisoActivacion';
 const loginSchema = z.object({
   username: z
     .string()
+    .trim()
     .min(1, { message: 'El correo electrónico es obligatorio' }),
   password: z.string().min(1, { message: 'La contraseña es obligatoria' }),
 });
@@ -106,6 +107,13 @@ export function LoginForm() {
               <Input
                 id="username"
                 type="text"
+                // Sin esto, el teclado del móvil pone la primera letra en
+                // mayúscula y el correo no coincide con el registrado.
+                inputMode="email"
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
+                autoComplete="username"
                 placeholder="Ingresa tu correo electrónico"
                 className={`bg-white border-gray-200 ${errors.username ? 'border-red-500' : ''}`}
                 {...register('username')}
