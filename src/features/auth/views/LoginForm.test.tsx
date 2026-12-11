@@ -10,6 +10,12 @@ vi.mock('../context/AuthContext', () => ({
   useAuth: vi.fn(),
 }));
 
+// El aviso de activación lee la URL; aquí no hay ?activated=...
+vi.mock('next/navigation', () => ({
+  useRouter: () => ({ push: vi.fn() }),
+  useSearchParams: () => new URLSearchParams(),
+}));
+
 describe('LoginForm UI & Integration', () => {
   const mockLogin = vi.fn();
 
