@@ -188,10 +188,9 @@ describe('AuthContext', () => {
 
     vi.spyOn(global, 'fetch').mockResolvedValue({
       ok: false,
-      json: async () => ({
-        code: 'authentication_failed',
-        detail: 'No active account found with the given credentials',
-      }),
+      status: 401,
+      // Lo que responde el backend en producción
+      json: async () => ({ detail: 'Credenciales invalidas.' }),
     } as unknown as Response);
 
     const { result } = renderHook(() => useAuth(), { wrapper });
