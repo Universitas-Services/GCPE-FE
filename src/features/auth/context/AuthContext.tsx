@@ -84,13 +84,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const data = await res.json();
 
       if (!res.ok) {
-        // Traducción de errores específicos del backend
-        if (
-          data.code === 'authentication_failed' &&
-          data.detail === 'No active account found with the given credentials'
-        ) {
-          // El backend responde igual si la contraseña es incorrecta o si
-          // la cuenta aún no se activó con el enlace del correo.
+        // El backend responde 401 («Credenciales invalidas.») tanto si la
+        // contraseña es incorrecta como si la cuenta aún no se activó con el
+        // enlace del correo, así que el mensaje cubre los dos casos.
+        if (res.status === 401) {
           throw new Error(
             'Correo o contraseña incorrectos. Si acabas de registrarte, primero activa tu cuenta con el enlace que te enviamos por correo.'
           );
