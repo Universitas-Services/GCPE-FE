@@ -181,6 +181,28 @@ describe('AuthContext', () => {
     expect(result.current.isAuthenticated).toBe(false);
   });
 
+  it('explica que la cuenta puede no estar activada si el backend rechaza el login', async () => {
+    (
+      authStorage.getUser as unknown as ReturnType<typeof vi.fn>
+    ).mockReturnValue(null);
+
+    vi.spyOn(global, 'fetch').mockResolvedValue({
+      ok: false,
+      json: async () => ({
+        code: 'authentication_failed',
+        detail: 'No active account found with the given credentials',
+      }),
+    } as unknown as Response);
+
+    const { result } = renderHook(() => useAuth(), { wrapper });
+
+    await expect(
+      result.current.login({ username: 'user', password: 'bad' })
+    ).rejects.toThrow(
+      /Correo o contraseña incorrectos\. Si acabas de registrarte, primero activa tu cuenta/
+    );
+  });
+
   it('should throw fallback error if login fetch fails without detail', async () => {
     (
       authStorage.getUser as unknown as ReturnType<typeof vi.fn>
