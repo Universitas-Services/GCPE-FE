@@ -52,6 +52,7 @@ import {
 } from 'react-icons/io5';
 import { LiaRobotSolid } from 'react-icons/lia';
 import { AiOutlineBook } from 'react-icons/ai';
+import { LuLibrary } from 'react-icons/lu';
 import { BsQuestionCircle } from 'react-icons/bs';
 import {
   BookOpenIcon,
@@ -293,6 +294,12 @@ export function Sidebar({ className }: SidebarProps) {
           icon: AiOutlineBook,
           href: '/repositorio-legal',
           active: pathname.startsWith('/repositorio-legal'),
+        },
+        {
+          label: 'Biblioteca Legal',
+          icon: LuLibrary,
+          href: '/biblioteca',
+          active: pathname.startsWith('/biblioteca'),
         },
         {
           label: 'Preguntas frecuentes',
@@ -665,6 +672,12 @@ export function MobileSidebar() {
           icon: AiOutlineBook,
           href: '/repositorio-legal',
           active: pathname.startsWith('/repositorio-legal'),
+        },
+        {
+          label: 'Biblioteca Legal',
+          icon: LuLibrary,
+          href: '/biblioteca',
+          active: pathname.startsWith('/biblioteca'),
         },
         {
           label: 'Preguntas frecuentes',
