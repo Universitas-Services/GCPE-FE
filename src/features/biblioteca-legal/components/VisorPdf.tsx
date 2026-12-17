@@ -31,8 +31,8 @@ const ESCALAS = [0.75, 1, 1.25, 1.5, 2];
 
 /**
  * Visor de solo lectura: dibuja el PDF en un canvas con pdf.js, sin la barra del navegador
- * (que trae «Descargar» e «Imprimir»). Express no tiene descarga; esto la dificulta, aunque lo que
- * se ve en pantalla siempre se puede capturar.
+ * (que trae «Descargar» e «Imprimir»). El usuario común de Express no descarga; esto lo dificulta,
+ * aunque lo que se ve en pantalla siempre se puede capturar. El admin descarga con su botón.
  */
 export function VisorPdf({ id, clave }: { id: string; clave: ClaveArchivo }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);

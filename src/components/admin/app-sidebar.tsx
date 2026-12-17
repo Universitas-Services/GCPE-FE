@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
-import { LayoutDashboard, Users, LogOut } from 'lucide-react';
+import { LayoutDashboard, Library, Users, LogOut } from 'lucide-react';
 import {
   Sidebar,
   SidebarContent,
@@ -62,6 +62,11 @@ const adminRouteGroups: { title: string; items: NavItem[] }[] = [
         title: 'Usuarios',
         href: '/admin/dashboard/usuarios',
         icon: Users,
+      },
+      {
+        title: 'Biblioteca Legal',
+        href: '/admin/dashboard/biblioteca',
+        icon: Library,
       },
     ],
   },

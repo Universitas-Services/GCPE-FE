@@ -1,12 +1,17 @@
+import { cookies } from 'next/headers';
 import { NextRequest, NextResponse } from 'next/server';
-import { verifyServerSession } from '@/features/auth/services/session-check';
 
 /**
- * Biblioteca Legal de Contrataciones Públicas (solo lectura).
+ * Biblioteca Legal de Contrataciones Públicas.
  *
- * El navegador nunca habla con contrataciones-api: este Route Handler verifica la sesión de
- * Express y reenvía la consulta con la clave de servicio (`x-api-key`), que solo existe en el
- * servidor. Con esa clave el API entrega los PDF en línea y nunca enlaces de descarga.
+ * El navegador nunca habla con contrataciones-api: este Route Handler reenvía la consulta con
+ * dos cabeceras que solo existen en el servidor:
+ *  - `x-api-key`: la clave de servicio de Express.
+ *  - `x-sesion-express`: el token del usuario (cookie httpOnly). El API lo comprueba con el
+ *    backend de Express (`/api/me`), así que una sesión falsa o vencida nunca pasa, aunque el
+ *    backend de Express no responda.
+ * El usuario común solo ve el PDF; el admin (is_staff e is_superuser) además lo descarga. Quien
+ * decide es el API: este servidor nunca entrega enlaces, solo pasa el PDF.
  *
  * Variables (solo servidor): CONTRATACIONES_API_URL y BIBLIOTECA_CLAVE_EXPRESS.
  */
@@ -36,8 +41,8 @@ export async function GET(
     );
   }
 
-  const sesion = await verifyServerSession();
-  if (!sesion.valid) {
+  const token = (await cookies()).get('accessToken')?.value;
+  if (!token) {
     return NextResponse.json({ message: 'Sesión expirada.' }, { status: 401 });
   }
 
@@ -52,13 +57,20 @@ export async function GET(
     const valor = request.nextUrl.searchParams.get(nombre);
     if (valor) query.set(nombre, valor);
   }
-  const qs = subruta === '' && query.size ? `?${query}` : '';
+  const esContenido = subruta.endsWith('/contenido');
+  const descarga =
+    esContenido && request.nextUrl.searchParams.get('descarga') === 'true';
+  const qs = descarga
+    ? '?descarga=true'
+    : subruta === '' && query.size
+      ? `?${query}`
+      : '';
   const destino = `${apiUrl}/biblioteca-contrataciones/publicados${subruta ? `/${subruta}` : ''}${qs}`;
 
   let respuesta: Response;
   try {
     respuesta = await fetch(destino, {
-      headers: { 'x-api-key': clave },
+      headers: { 'x-api-key': clave, 'x-sesion-express': token },
       cache: 'no-store',
     });
   } catch (error) {
@@ -69,11 +81,14 @@ export async function GET(
     );
   }
 
-  if (subruta.endsWith('/contenido') && respuesta.ok) {
-    // El PDF pasa como flujo y se marca para mostrarse, no para guardarse.
+  if (esContenido && respuesta.ok) {
+    // El PDF pasa como flujo. Para ver se marca «inline»; para descargar (solo si el API lo
+    // permitió) se respeta el nombre que manda el API.
     const cabeceras = new Headers({
       'Content-Type': 'application/pdf',
-      'Content-Disposition': 'inline',
+      'Content-Disposition': descarga
+        ? (respuesta.headers.get('content-disposition') ?? 'attachment')
+        : 'inline',
       'Cache-Control': 'private, no-store',
       'X-Content-Type-Options': 'nosniff',
     });
@@ -85,14 +100,19 @@ export async function GET(
     });
   }
 
-  const cuerpo = await respuesta.json().catch(() => ({}));
-  if (respuesta.status === 401 || respuesta.status === 403) {
-    // Es la clave de servicio la que falló, no la sesión del usuario.
-    console.error('[Biblioteca] El API rechazó la clave de servicio');
-    return NextResponse.json(
-      { message: 'La Biblioteca Legal no está disponible.' },
-      { status: 503 }
-    );
+  const cuerpo = (await respuesta.json().catch(() => ({}))) as {
+    message?: unknown;
+  };
+  if (respuesta.status === 401) {
+    if (cuerpo.message === 'Clave de servicio inválida.') {
+      console.error('[Biblioteca] El API rechazó la clave de servicio');
+      return NextResponse.json(
+        { message: 'La Biblioteca Legal no está disponible.' },
+        { status: 503 }
+      );
+    }
+    // La sesión del usuario: el cliente renueva el token y reintenta.
+    return NextResponse.json({ message: 'Sesión expirada.' }, { status: 401 });
   }
   return NextResponse.json(cuerpo, {
     status: respuesta.status,

@@ -1,7 +1,10 @@
 'use client';
 
 import { useState } from 'react';
+import { Download, Loader2 } from 'lucide-react';
+import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -9,10 +12,12 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import { useAuth } from '@/features/auth/context/AuthContext';
 import { cn } from '@/lib/utils';
 import { camposVisibles, nombreTipo } from '../lib/camposPorTipo';
 import { fechaDocumento, mostrarValor } from '../lib/formato';
 import type { ClaveArchivo, DocumentoPublicado } from '../lib/tipos';
+import { descargarPdf } from '../services/bibliotecaService';
 import { VisorPdf } from './VisorPdf';
 
 const NOMBRE_ARCHIVO: Record<ClaveArchivo, string> = {
@@ -21,7 +26,10 @@ const NOMBRE_ARCHIVO: Record<ClaveArchivo, string> = {
   traducido: 'Traducción',
 };
 
-/** Ficha del documento y el PDF en el visor de solo lectura. */
+/**
+ * Ficha del documento y el PDF en el visor. El admin de Express (is_staff e is_superuser) ve
+ * además «Descargar»; el API lo vuelve a comprobar, así que ocultar el botón no es la defensa.
+ */
 export function DocumentoDialog({
   documento,
   onClose,
@@ -29,6 +37,9 @@ export function DocumentoDialog({
   documento: DocumentoPublicado | null;
   onClose: () => void;
 }) {
+  const { user } = useAuth();
+  const esAdmin = user?.is_staff === true && user?.is_superuser === true;
+  const [descargando, setDescargando] = useState(false);
   const [clave, setClave] = useState<ClaveArchivo>('principal');
   // Al abrir otro documento se vuelve al PDF principal.
   const [abiertoId, setAbiertoId] = useState<string | null>(null);
@@ -41,6 +52,22 @@ export function DocumentoDialog({
         (c) => documento.archivos[c]
       )
     : [];
+
+  async function descargar() {
+    if (!documento) return;
+    setDescargando(true);
+    try {
+      await descargarPdf(documento.id, clave, `${documento.titulo}.pdf`);
+    } catch (error) {
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : 'No se pudo descargar el documento.'
+      );
+    } finally {
+      setDescargando(false);
+    }
+  }
 
   return (
     <Dialog open={Boolean(documento)} onOpenChange={(v) => !v && onClose()}>
@@ -69,24 +96,43 @@ export function DocumentoDialog({
 
             <div className="grid min-h-0 flex-1 lg:grid-cols-[minmax(0,1fr)_22rem]">
               <div className="flex min-h-[50vh] flex-col">
-                {claves.length > 1 && (
-                  <div className="flex gap-1 border-b border-slate-200 bg-white px-4 py-2">
-                    {claves.map((c) => (
-                      <button
-                        key={c}
+                {(claves.length > 1 ||
+                  (esAdmin && documento.archivos[clave])) && (
+                  <div className="flex items-center gap-1 border-b border-slate-200 bg-white px-4 py-2">
+                    {claves.length > 1 &&
+                      claves.map((c) => (
+                        <button
+                          key={c}
+                          type="button"
+                          onClick={() => setClave(c)}
+                          aria-pressed={clave === c}
+                          className={cn(
+                            'rounded-lg px-3 py-1.5 text-sm',
+                            clave === c
+                              ? 'bg-primary/10 font-semibold text-primary'
+                              : 'text-slate-600 hover:bg-slate-50'
+                          )}
+                        >
+                          {NOMBRE_ARCHIVO[c]}
+                        </button>
+                      ))}
+                    {esAdmin && documento.archivos[clave] && (
+                      <Button
                         type="button"
-                        onClick={() => setClave(c)}
-                        aria-pressed={clave === c}
-                        className={cn(
-                          'rounded-lg px-3 py-1.5 text-sm',
-                          clave === c
-                            ? 'bg-primary/10 font-semibold text-primary'
-                            : 'text-slate-600 hover:bg-slate-50'
-                        )}
+                        size="sm"
+                        variant="outline"
+                        className="ml-auto"
+                        onClick={descargar}
+                        disabled={descargando}
                       >
-                        {NOMBRE_ARCHIVO[c]}
-                      </button>
-                    ))}
+                        {descargando ? (
+                          <Loader2 className="size-4 animate-spin" />
+                        ) : (
+                          <Download className="size-4" />
+                        )}
+                        Descargar
+                      </Button>
+                    )}
                   </div>
                 )}
                 {documento.archivos[clave] ? (
@@ -151,10 +197,12 @@ export function DocumentoDialog({
                     </div>
                   </div>
                 )}
-                <p className="rounded-lg bg-slate-50 p-3 text-xs text-slate-500">
-                  En GCP Express los documentos se consultan en línea. La
-                  descarga está disponible en GCP Pro.
-                </p>
+                {!esAdmin && (
+                  <p className="rounded-lg bg-slate-50 p-3 text-xs text-slate-500">
+                    En GCP Express los documentos se consultan en línea. La
+                    descarga está disponible en GCP Pro.
+                  </p>
+                )}
               </aside>
             </div>
           </>
