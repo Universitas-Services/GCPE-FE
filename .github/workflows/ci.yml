@@ -58,8 +58,10 @@ jobs:
       # ---------------------------------------------------------------------------------------
 
       # Ahora la instalación global única soluciona el error 403 y es más rápida
+      # Versión fija: con vercel 69.5.x el build falla al resolver next/font/google
+      # (Turbopack). 69.4.0 es la última que desplegó bien. Probar antes de subirla.
       - name: Instalar Vercel CLI
-        run: npm install --global vercel@latest
+        run: npm install --global vercel@69.4.0
 
       - name: Desplegar a Vercel
         id: vercel_action # IMPORTANTE: ID necesario para pasar la URL al siguiente paso
