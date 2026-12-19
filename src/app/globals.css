@@ -120,10 +120,10 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
-/* Biblioteca Legal: acción principal en el azul de Express. Va en body para que también lo
+/* Biblioteca Legal: acción principal en el celeste del sidebar de Express. Va en body para que también lo
    tome la ventana del documento, que se dibuja fuera de la página. */
 body:has([data-modulo='biblioteca-legal']) {
-  --primary: #007da6;
+  --primary: #008cba;
   --primary-foreground: #ffffff;
   --ring: #0091be;
 }
