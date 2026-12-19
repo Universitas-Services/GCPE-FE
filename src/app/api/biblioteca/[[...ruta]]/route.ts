@@ -10,8 +10,8 @@ import { NextRequest, NextResponse } from 'next/server';
  *  - `x-sesion-express`: el token del usuario (cookie httpOnly). El API lo comprueba con el
  *    backend de Express (`/api/me`), así que una sesión falsa o vencida nunca pasa, aunque el
  *    backend de Express no responda.
- * El usuario común solo ve el PDF; el admin (is_staff e is_superuser) además lo descarga. Quien
- * decide es el API: este servidor nunca entrega enlaces, solo pasa el PDF.
+ * En Express el PDF solo se ve: nadie lo descarga (tampoco el admin) y la versión con OCR es de
+ * Pro. El API también lo impide; este servidor nunca entrega enlaces.
  *
  * Variables (solo servidor): CONTRATACIONES_API_URL y BIBLIOTECA_CLAVE_EXPRESS.
  */
@@ -21,7 +21,7 @@ const RUTAS_PERMITIDAS = [
   /^$/, // listado
   /^filtros$/,
   new RegExp(`^${UUID}$`, 'i'),
-  new RegExp(`^${UUID}/archivos/(principal|ocr|traducido)/contenido$`, 'i'),
+  new RegExp(`^${UUID}/archivos/(principal|traducido)/contenido$`, 'i'),
 ];
 const PARAMETROS = ['tipo', 'search', 'etiqueta', 'categoria', 'page', 'limit'];
 
@@ -58,13 +58,7 @@ export async function GET(
     if (valor) query.set(nombre, valor);
   }
   const esContenido = subruta.endsWith('/contenido');
-  const descarga =
-    esContenido && request.nextUrl.searchParams.get('descarga') === 'true';
-  const qs = descarga
-    ? '?descarga=true'
-    : subruta === '' && query.size
-      ? `?${query}`
-      : '';
+  const qs = subruta === '' && query.size ? `?${query}` : '';
   const destino = `${apiUrl}/biblioteca-contrataciones/publicados${subruta ? `/${subruta}` : ''}${qs}`;
 
   let respuesta: Response;
@@ -82,13 +76,10 @@ export async function GET(
   }
 
   if (esContenido && respuesta.ok) {
-    // El PDF pasa como flujo. Para ver se marca «inline»; para descargar (solo si el API lo
-    // permitió) se respeta el nombre que manda el API.
+    // El PDF pasa como flujo, siempre para ver y sin el nombre del archivo.
     const cabeceras = new Headers({
       'Content-Type': 'application/pdf',
-      'Content-Disposition': descarga
-        ? (respuesta.headers.get('content-disposition') ?? 'attachment')
-        : 'inline',
+      'Content-Disposition': 'inline',
       'Cache-Control': 'private, no-store',
       'X-Content-Type-Options': 'nosniff',
     });
