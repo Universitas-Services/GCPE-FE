@@ -59,6 +59,7 @@ export interface UsuarioResumen {
 }
 
 export interface IndexacionDocumento {
+  tema_principal: string;
   otros_temas: string[];
   categorias: string[];
   /** Ids del catálogo de etiquetas. */

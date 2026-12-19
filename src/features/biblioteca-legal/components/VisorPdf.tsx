@@ -28,96 +28,103 @@ function cargarPdfjs() {
 }
 
 const ESCALAS = [0.75, 1, 1.25, 1.5, 2];
+const ANCHO_MAXIMO = 900;
+
+const mensajeDe = (e: unknown) =>
+  e instanceof Error && e.message
+    ? e.message
+    : 'No se pudo mostrar el documento.';
 
 /**
  * Visor de solo lectura: dibuja el PDF en un canvas con pdf.js, sin la barra del navegador
- * (que trae «Descargar» e «Imprimir»). El usuario común de Express no descarga; esto lo dificulta,
- * aunque lo que se ve en pantalla siempre se puede capturar. El admin descarga con su botón.
+ * (que trae «Descargar» e «Imprimir») y sin texto que se pueda seleccionar. En Express nadie
+ * descarga; esto lo dificulta, aunque lo que se ve en pantalla siempre se puede capturar.
+ *
+ * Cada PDF necesita su propio visor: quien lo use debe pasar una `key` distinta por documento y
+ * archivo. Así un PDF ya cerrado nunca se vuelve a usar al cambiar rápido de pestaña.
  */
 export function VisorPdf({ id, clave }: { id: string; clave: ClaveArchivo }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const contenedorRef = useRef<HTMLDivElement>(null);
-  const [pdf, setPdf] = useState<{
-    clave: string;
-    doc: PDFDocumentProxy;
-  } | null>(null);
-  const [error, setError] = useState<{ clave: string; mensaje: string } | null>(
-    null
-  );
+  const [doc, setDoc] = useState<PDFDocumentProxy | null>(null);
+  const [error, setError] = useState<string | null>(null);
   const [pagina, setPagina] = useState(1);
   const [escala, setEscala] = useState(1);
-  const actual = `${id}/${clave}`;
-
-  // Al cambiar de documento o de archivo se vuelve a la primera página.
-  const [mostrado, setMostrado] = useState(actual);
-  if (mostrado !== actual) {
-    setMostrado(actual);
-    setPagina(1);
-  }
+  /** Ancho útil del visor; cambia al girar el teléfono o redimensionar la ventana. */
+  const [ancho, setAncho] = useState(0);
 
   useEffect(() => {
     let vigente = true;
     let cargado: PDFDocumentProxy | null = null;
     Promise.all([cargarPdfjs(), obtenerPdf(id, clave)])
-      .then(
-        ([pdfjs, datos]) =>
-          pdfjs.getDocument({ data: new Uint8Array(datos) }).promise
+      .then(([pdfjs, datos]) =>
+        vigente
+          ? pdfjs.getDocument({ data: new Uint8Array(datos) }).promise
+          : null
       )
-      .then((doc) => {
-        cargado = doc;
-        if (vigente) setPdf({ clave: actual, doc });
-        else void doc.destroy();
+      .then((nuevo) => {
+        if (!nuevo) return;
+        if (!vigente) {
+          void nuevo.destroy();
+          return;
+        }
+        cargado = nuevo;
+        setDoc(nuevo);
       })
       .catch((e: unknown) => {
-        if (vigente) {
-          setError({
-            clave: actual,
-            mensaje:
-              e instanceof Error && e.message
-                ? e.message
-                : 'No se pudo mostrar el documento.',
-          });
-        }
+        if (vigente) setError(mensajeDe(e));
       });
     return () => {
       vigente = false;
       void cargado?.destroy();
     };
-  }, [id, clave, actual]);
+  }, [id, clave]);
 
-  const doc = pdf?.clave === actual ? pdf.doc : null;
+  useEffect(() => {
+    const contenedor = contenedorRef.current;
+    if (!contenedor) return;
+    const observador = new ResizeObserver(([entrada]) =>
+      setAncho(Math.floor(entrada.contentRect.width))
+    );
+    observador.observe(contenedor);
+    return () => observador.disconnect();
+  }, []);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!doc || !canvas) return;
+    if (!doc || !canvas || !ancho) return;
     let tarea: RenderTask | null = null;
     let vigente = true;
-    void doc.getPage(pagina).then((page) => {
-      if (!vigente) return;
-      // El ancho base es el del contenedor (menos el relleno y la barra de desplazamiento);
-      // la escala es el zoom elegido.
-      const ancho = contenedorRef.current?.clientWidth ?? 800;
-      const base = page.getViewport({ scale: 1 });
-      const viewport = page.getViewport({
-        scale: (Math.min(ancho - 48, 900) / base.width) * escala,
+    doc
+      .getPage(pagina)
+      .then((page) => {
+        if (!vigente) return;
+        // La página se ajusta al ancho del visor; la escala es el zoom elegido.
+        const base = page.getViewport({ scale: 1 });
+        const viewport = page.getViewport({
+          scale: (Math.min(ancho, ANCHO_MAXIMO) / base.width) * escala,
+        });
+        const ratio = window.devicePixelRatio || 1;
+        canvas.width = Math.floor(viewport.width * ratio);
+        canvas.height = Math.floor(viewport.height * ratio);
+        canvas.style.width = `${Math.floor(viewport.width)}px`;
+        canvas.style.height = `${Math.floor(viewport.height)}px`;
+        tarea = page.render({
+          canvas,
+          viewport,
+          transform: ratio !== 1 ? [ratio, 0, 0, ratio, 0, 0] : undefined,
+        });
+        return tarea.promise;
+      })
+      .catch((e: unknown) => {
+        // Cancelar un dibujo al cambiar de página no es un error.
+        if (vigente) setError(mensajeDe(e));
       });
-      const ratio = window.devicePixelRatio || 1;
-      canvas.width = Math.floor(viewport.width * ratio);
-      canvas.height = Math.floor(viewport.height * ratio);
-      canvas.style.width = `${Math.floor(viewport.width)}px`;
-      canvas.style.height = `${Math.floor(viewport.height)}px`;
-      tarea = page.render({
-        canvas,
-        viewport,
-        transform: ratio !== 1 ? [ratio, 0, 0, ratio, 0, 0] : undefined,
-      });
-      tarea.promise.catch(() => undefined);
-    });
     return () => {
       vigente = false;
       tarea?.cancel();
     };
-  }, [doc, pagina, escala]);
+  }, [doc, pagina, escala, ancho]);
 
   // Bloquea Ctrl/Cmd + S y P mientras el visor está abierto.
   useEffect(() => {
@@ -133,19 +140,23 @@ export function VisorPdf({ id, clave }: { id: string; clave: ClaveArchivo }) {
     return () => window.removeEventListener('keydown', bloquear);
   }, []);
 
-  const mensajeError = error?.clave === actual ? error.mensaje : null;
   const total = doc?.numPages ?? 0;
   const indiceEscala = ESCALAS.indexOf(escala);
 
+  function irAPagina(n: number) {
+    setPagina(n);
+    contenedorRef.current?.scrollTo({ top: 0 });
+  }
+
   return (
-    <div className="flex h-full min-h-0 flex-col bg-slate-100">
-      <div className="flex items-center justify-center gap-2 border-b border-slate-200 bg-white px-3 py-2 text-sm">
+    <div className="flex h-full min-h-0 flex-col bg-slate-100 print:hidden">
+      <div className="flex items-center justify-center gap-1 border-b border-slate-200 bg-white px-2 py-1.5 text-sm sm:gap-2 sm:px-3 sm:py-2">
         <Button
           variant="ghost"
           size="icon"
           aria-label="Página anterior"
           disabled={!doc || pagina <= 1}
-          onClick={() => setPagina((p) => p - 1)}
+          onClick={() => irAPagina(pagina - 1)}
         >
           <ChevronLeft />
         </Button>
@@ -157,11 +168,11 @@ export function VisorPdf({ id, clave }: { id: string; clave: ClaveArchivo }) {
           size="icon"
           aria-label="Página siguiente"
           disabled={!doc || pagina >= total}
-          onClick={() => setPagina((p) => p + 1)}
+          onClick={() => irAPagina(pagina + 1)}
         >
           <ChevronRight />
         </Button>
-        <span className="mx-2 h-5 w-px bg-slate-200" />
+        <span className="mx-1 h-5 w-px bg-slate-200 sm:mx-2" />
         <Button
           variant="ghost"
           size="icon"
@@ -186,26 +197,33 @@ export function VisorPdf({ id, clave }: { id: string; clave: ClaveArchivo }) {
       </div>
       <div
         ref={contenedorRef}
-        className="relative flex-1 overflow-auto p-4 select-none"
-        onContextMenu={(e) => e.preventDefault()}
-        onDragStart={(e) => e.preventDefault()}
+        className="relative min-h-0 flex-1 overflow-auto p-2 [scrollbar-gutter:stable] sm:p-4"
       >
-        {mensajeError ? (
-          <div className="flex h-full flex-col items-center justify-center gap-2 text-center text-sm text-slate-600">
+        {error ? (
+          <div
+            role="alert"
+            className="flex h-full flex-col items-center justify-center gap-2 text-center text-sm text-slate-600"
+          >
             <TriangleAlert className="size-6 text-amber-500" />
-            {mensajeError}
+            {error}
           </div>
         ) : (
           <>
             {!doc && (
-              <div className="absolute inset-0 flex items-center justify-center">
+              <div
+                role="status"
+                aria-label="Cargando documento"
+                className="absolute inset-0 flex items-center justify-center"
+              >
                 <Loader2 className="size-6 animate-spin text-slate-400" />
               </div>
             )}
             <canvas
               ref={canvasRef}
               aria-label="Documento"
-              className="mx-auto block bg-white shadow-md"
+              className={
+                doc ? 'mx-auto block bg-white shadow-md' : 'invisible block'
+              }
             />
           </>
         )}

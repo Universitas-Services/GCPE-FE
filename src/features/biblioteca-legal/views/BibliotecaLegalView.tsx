@@ -7,6 +7,7 @@ import {
   ChevronRight,
   Eye,
   Search,
+  SlidersHorizontal,
   TriangleAlert,
   X,
 } from 'lucide-react';
@@ -46,6 +47,8 @@ export function BibliotecaLegalView() {
   const [search, setSearch] = useState('');
   const [filtros, setFiltros] = useState<Filtros>({});
   const [page, setPage] = useState(1);
+  /** En el teléfono los filtros se pliegan para que los documentos queden a la vista. */
+  const [verFiltros, setVerFiltros] = useState(false);
   const [resultado, setResultado] =
     useState<Paginado<DocumentoPublicado> | null>(null);
   const [opciones, setOpciones] = useState<FiltrosBiblioteca | null>(null);
@@ -104,13 +107,21 @@ export function BibliotecaLegalView() {
     setPage(1);
   }
 
+  const filtrosActivos = [
+    filtros.tipo,
+    filtros.etiqueta,
+    filtros.categoria,
+  ].filter(Boolean).length;
   const hayFiltros = Boolean(
     filtros.tipo || filtros.etiqueta || filtros.categoria || search
   );
 
   return (
-    <div className="flex-1 w-full max-h-full overflow-hidden flex flex-col bg-gray-50/50">
-      <div className="flex-1 overflow-y-auto w-full p-6 md:p-8 lg:p-10">
+    <div
+      data-modulo="biblioteca-legal"
+      className="flex-1 w-full max-h-full overflow-hidden flex flex-col bg-gray-50/50"
+    >
+      <div className="flex-1 overflow-y-auto w-full p-3 sm:p-6 md:p-8 lg:p-10">
         <div className="max-w-6xl mx-auto">
           <h1 className="app-title text-center mb-3">Biblioteca Legal</h1>
           <p className="mx-auto mb-8 max-w-3xl text-center text-sm text-slate-600">
@@ -118,7 +129,7 @@ export function BibliotecaLegalView() {
             contrataciones públicas, revisados y publicados por Universitas.
           </p>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 md:p-8">
             <div className="relative mb-6">
               <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-400" />
               <Input
@@ -130,8 +141,27 @@ export function BibliotecaLegalView() {
               />
             </div>
 
+            <Button
+              variant="outline"
+              className="mb-4 w-full lg:hidden"
+              onClick={() => setVerFiltros(!verFiltros)}
+              aria-expanded={verFiltros}
+              aria-controls="filtros-biblioteca"
+            >
+              <SlidersHorizontal />
+              {verFiltros ? 'Ocultar filtros' : 'Filtros'}
+              {filtrosActivos > 0 && ` (${filtrosActivos})`}
+            </Button>
+
             <div className="grid gap-8 lg:grid-cols-[15rem_minmax(0,1fr)]">
-              <aside className="flex flex-col gap-6" aria-label="Filtros">
+              <aside
+                id="filtros-biblioteca"
+                className={cn(
+                  'flex-col gap-6 lg:flex',
+                  verFiltros ? 'flex' : 'hidden'
+                )}
+                aria-label="Filtros"
+              >
                 <GrupoFiltro titulo="Tipo de documento">
                   <OpcionFiltro
                     activa={!filtros.tipo}
@@ -300,7 +330,7 @@ function Tarjeta({
   const resumen =
     doc.indexacion.resumen_corto || doc.indexacion.resumen_descriptivo;
   return (
-    <article className="rounded-2xl border border-slate-200 p-5 transition-shadow hover:shadow-md">
+    <article className="rounded-2xl border border-slate-200 p-4 transition-shadow sm:p-5 hover:shadow-md">
       <div className="mb-2 flex flex-wrap items-center gap-2">
         <Badge variant="outline" className="border-primary/30 text-primary">
           {nombreTipo(doc.tipo_documento)}
@@ -327,7 +357,7 @@ function Tarjeta({
             </Badge>
           ))}
         </div>
-        <Button variant="outline" size="sm" onClick={onVer}>
+        <Button size="sm" onClick={onVer}>
           <Eye /> Ver documento
         </Button>
       </div>
