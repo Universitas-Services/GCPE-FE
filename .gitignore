@@ -61,3 +61,6 @@ vitest_*.json
 eslint_*.json
 err*.txt
 lint_out.txt
+
+# Archivos de pdf.js copiados por scripts/copiar-pdfjs.mjs
+/public/pdfjs/
