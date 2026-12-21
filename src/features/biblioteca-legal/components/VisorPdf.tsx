@@ -12,6 +12,7 @@ import {
 import type { PDFDocumentProxy, RenderTask } from 'pdfjs-dist';
 import { Button } from '@/components/ui/button';
 import { obtenerPdf } from '../services/bibliotecaService';
+import { RECURSOS_PDFJS } from '../lib/pdfjs';
 import type { ClaveArchivo } from '../lib/tipos';
 
 /** Carga pdf.js solo en el navegador y una sola vez. */
@@ -59,7 +60,10 @@ export function VisorPdf({ id, clave }: { id: string; clave: ClaveArchivo }) {
     Promise.all([cargarPdfjs(), obtenerPdf(id, clave)])
       .then(([pdfjs, datos]) =>
         vigente
-          ? pdfjs.getDocument({ data: new Uint8Array(datos) }).promise
+          ? pdfjs.getDocument({
+              data: new Uint8Array(datos),
+              ...RECURSOS_PDFJS,
+            }).promise
           : null
       )
       .then((nuevo) => {
